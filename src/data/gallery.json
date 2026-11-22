@@ -129,7 +129,7 @@
       "id": "pythagorean-proof",
       "category": "geometry",
       "title": "三平方の定理",
-      "comment": "三平方の定理を視覚的に理解するアニメーション。初めて作成した記念すべき作品。",
+      "comment": "三平方の定理を視覚的に理解するアニメーション。初めて作ったManimの動画。",
       "video": "/assets/videos/manim/PythagoreanProof.mp4",
       "tags": ["幾何学", "定理", "証明"],
       "date": "2025-08"

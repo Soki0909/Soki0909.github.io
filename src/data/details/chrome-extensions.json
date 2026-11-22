@@ -1,0 +1,64 @@
+{
+  "id": "chrome-extensions",
+  "facts": [
+    { "label": "時期", "value": "2025年〜2026年" },
+    { "label": "形態", "value": "個人開発" },
+    { "label": "公開", "value": "GitHub" }
+  ],
+  "overview": "日常のブラウザ操作で感じた小さな手間から作った、6つのChrome拡張機能。マウスを使わずにキーボードだけで操作を済ませることを目指している。",
+  "sections": [
+    {
+      "heading": "大学の学生ポータル向け",
+      "items": [
+        "subject_semester_sorter：学生ポータル（KITナビ）で、選んだ年度・学期の履修科目を一覧で表示する",
+        "kit_navi_autofocus：学生ポータルのログインやナビの操作を、キーボードで進めやすくする"
+      ],
+      "body": "大学の情報処理サービスセンターに確認したうえでGitHubに公開した。Chromeウェブストアには公開していない。知人5名がGitHubから手動で導入して使っている（2つの拡張機能を合わせた人数）。"
+    },
+    {
+      "heading": "そのほかの拡張機能",
+      "items": [
+        "think_before_ai：生成AIのサイトを開いたときに、本当に使う必要があるかを問いかける",
+        "Quick Tab Mover：Alt+Mでタブを別のウィンドウへ移し、英字キーで任意のタブへ移動する",
+        "Shortcut New Tab：新しいタブを、キーボード操作中心のランチャーに置き換える",
+        "Focus Escape：Ctrl+[で、Webページのフォーカストラップを解除する"
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "label": "共通",
+      "items": ["JavaScript", "Chrome Extension API", "Manifest V3"]
+    }
+  ],
+  "notes": [
+    "「知人5名」は学生ポータル向けの拡張機能についての人数で、拡張機能ごとの利用者数ではない。大学の公式な提供物ではない。"
+  ],
+  "links": [
+    {
+      "label": "subject_semester_sorter",
+      "url": "https://github.com/Soki0909/subject_semester_sorter"
+    },
+    {
+      "label": "kit_navi_autofocus",
+      "url": "https://github.com/Soki0909/kit_navi_autofocus"
+    },
+    {
+      "label": "think_before_ai",
+      "url": "https://github.com/Soki0909/think_before_ai"
+    },
+    {
+      "label": "Quick Tab Mover",
+      "url": "https://github.com/Soki0909/quick-tab-mover"
+    },
+    {
+      "label": "Shortcut New Tab",
+      "url": "https://github.com/Soki0909/shortcut-newtab"
+    },
+    {
+      "label": "Focus Escape",
+      "url": "https://github.com/Soki0909/focus-escape"
+    }
+  ],
+  "related": ["shortcut-manager"]
+}

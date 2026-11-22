@@ -1,0 +1,29 @@
+{
+  "id": "learning-records",
+  "overview": "授業や自習で作った、小さな作品と試作の記録。公開しているものと、記録だけが残っているものがある。",
+  "sections": [
+    {
+      "heading": "LightsOut（2023年）",
+      "body": "パズルゲーム「ライツアウト」をPythonで作った。NumPyの勉強のために作った作品。"
+    },
+    {
+      "heading": "CNNによる画像認識",
+      "body": "PythonのKerasとTensorFlowでCNNを実装し、画像認識の学習を試した。Dropoutで過学習を抑える方法などを学んだ。"
+    },
+    {
+      "heading": "Djangoの音声アシスタント",
+      "body": "Djangoで音声アシスタントを作った。似た音を聞き違える問題に対して、ローマ字の一致度を使って補正する方法を試した。"
+    },
+    {
+      "heading": "IoT玩具（大学1年次）",
+      "body": "大学1年次の授業で、IoTのおもちゃを作った。"
+    }
+  ],
+  "links": [
+    {
+      "label": "LightsOut（GitHub）",
+      "url": "https://github.com/Soki0909/LightsOut"
+    }
+  ],
+  "related": ["sakamoto-lab"]
+}

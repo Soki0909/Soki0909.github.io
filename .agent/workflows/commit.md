@@ -64,7 +64,7 @@ git commit -m "feat: 機能の説明（日本語）"
 | `style:`       | スタイル・UI調整     | `style: ヘッダーの余白を調整`                  |
 | `chore:`       | 設定・依存関係       | `chore: ESLint設定を更新`                      |
 | `perf:`        | パフォーマンス改善   | `perf: 画像の遅延読み込みを実装`               |
-| `test:`        | テスト追加・修正     | `test: TimelineViewのテストを追加`             |
+| `test:`        | テスト追加・修正     | `test: EntryExplorerのテストを追加`            |
 
 ### 件名（subject）の書き方
 

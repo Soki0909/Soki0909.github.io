@@ -1,0 +1,30 @@
+{
+  "id": "shortcut-manager",
+  "facts": [
+    { "label": "時期", "value": "2026年9月〜11月" },
+    { "label": "形態", "value": "個人開発" },
+    { "label": "現在の状態", "value": "完成したばかりで、自分で毎日使っている" }
+  ],
+  "overview": "よく使う資料やアプリを、キーボードの1回の操作で開けるようにするWindows用のツール。Webサイト、アプリ、BAT/CMD、Chromeのタブグループに、Ctrl+Alt+任意のキーを割り当てる。",
+  "sections": [
+    {
+      "heading": "設計で工夫したこと",
+      "items": [
+        "常駐しない設定管理アプリにした。一覧、編集、重複の検出、まとめての反映はアプリで行い、ショートカットそのものはWindowsのショートカットファイル（.lnk）として持つ",
+        "Chromeのタブグループの検索、展開、前面への表示は、Chrome拡張機能の側で処理するように分けた",
+        ".lnkのホットキーからChrome拡張機能を呼び出す仕組みを、Native Messagingやローカルのサーバーを使わずに実現した"
+      ]
+    }
+  ],
+  "tech": [
+    { "label": "デスクトップアプリ", "items": ["C#", ".NET", "WPF"] },
+    { "label": "Chrome拡張機能", "items": ["JavaScript", "Manifest V3"] }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Soki0909/windows-shortcut-manager"
+    }
+  ],
+  "related": ["chrome-extensions"]
+}

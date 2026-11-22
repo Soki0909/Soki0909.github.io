@@ -1,0 +1,77 @@
+{
+  "id": "screact",
+  "facts": [
+    { "label": "時期", "value": "2026年8月〜（継続開発中）" },
+    { "label": "場", "value": "THE HACK 2026、技育博2026 Vol.2、技育展2026" },
+    { "label": "チーム", "value": "THE WIN（2名）" },
+    { "label": "現在の状態", "value": "プロトタイプ" }
+  ],
+  "overview": "専用のタッチパネルがなくても、ふつうのモニターやプロジェクターの画面を、指で指したり描いたりクリックしたりできるようにするシステム。Androidスマートフォンのカメラで手の21点の骨格を推定し、画面上の位置に変換してPCへ送る。PC側のアプリが動きをなめらかにし、ジェスチャーを判定して、OSの入力として反映する。",
+  "outcomes": [
+    "THE HACK 2026 大賞（2026年8月22日の本戦。参加45チーム、オンライン予選は1位で通過）",
+    "技育博2026 Vol.2 株式会社CARTA HOLDINGS賞（2026年9月19日。ブースで展示・実演）",
+    "技育展2026 オンライン予選を通過し、決勝進出作品に選ばれた（2026年10月31日）。決勝大会は2026年11月28日の予定"
+  ],
+  "myRole": [
+    "Androidアプリのうち、手指・骨格検知まわりの実装",
+    "使うときの手間を減らし、操作を安定させるためのUXの検討",
+    "他メンバーが作ったAndroidアプリの修正PRを実機で動かして確かめ、コードをレビューしたうえでマージする作業（開発の後半で主に担当）",
+    "大会での発表（予選3分、本戦5分）とデモ動画の準備",
+    "READMEと、Android・デスクトップ・通信の技術仕様書の執筆"
+  ],
+  "othersRole": [
+    "開発の後半では、Androidアプリの修正PRの多くをもう1名のメンバーが作成した",
+    "骨格検知以外の画面や通信処理まで、本人が1人で実装したわけではない"
+  ],
+  "sections": [
+    {
+      "heading": "主な機能",
+      "items": [
+        "画面との位置合わせと、ずれたときの再位置合わせ",
+        "指による描画、クリック、スクロール",
+        "消しゴムと色の切り替え",
+        "カーソルの揺れを抑える補正"
+      ]
+    },
+    {
+      "heading": "仕組み",
+      "items": [
+        "Android：MediaPipeで手の骨格を推定し、ArUcoマーカーとホモグラフィ（射影変換）で画面上の座標に変換する",
+        "通信：UDPでPCを自動で見つけ、WebSocketで座標を送る",
+        "PC：Flutter Desktopのアプリで、One-Euro Filterによる平滑化とジェスチャー判定を行い、OSの入力に反映する"
+      ]
+    },
+    {
+      "heading": "発表と展示",
+      "items": [
+        "THE HACK 2026では、オンライン予選で3分、本戦で5分の発表を行い、約33秒のデモ動画を用意した",
+        "技育博2026 Vol.2では、27インチモニター、Androidスマートフォン、PCを使ってブースで実演した",
+        "技育展2026に向けて、180秒の発表と40秒のデモに合わせて構成を作り直した"
+      ]
+    }
+  ],
+  "tech": [
+    { "label": "Android", "items": ["Kotlin", "MediaPipe", "OpenCV", "ArUco"] },
+    {
+      "label": "デスクトップ",
+      "items": ["Flutter Desktop", "One-Euro Filter"]
+    },
+    { "label": "通信", "items": ["UDP（自動探索）", "WebSocket"] }
+  ],
+  "notes": [
+    "受賞はチームとしての成果。",
+    "大学の広報記事（KIT NEWS）でTHE HACK 2026の大賞が紹介された。"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/KIT-DevelopersHub/screact"
+    },
+    {
+      "label": "KIT NEWS（THE HACK 2026 大賞）",
+      "url": "https://www.kanazawa-it.ac.jp/kitnews/2026/0902_hack.html"
+    },
+    { "label": "技育展2026", "url": "https://geek.supporterz.jp/geekten/2026" }
+  ],
+  "related": ["hackit-2026"]
+}

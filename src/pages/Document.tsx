@@ -1,747 +1,381 @@
-import { useParams, Link } from 'react-router-dom';
-import { getTimelineItem } from '../hooks/useTimeline';
+import type { ReactNode } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { getEntry, getEntryHref } from '../hooks/useEntries';
 import { useDetail } from '../hooks/useDetail';
-import AnimatedSection from '../components/AnimatedSection';
 import SEO from '../components/SEO';
+import DomainBadge from '../components/DomainBadge';
+import EntryCard from '../components/EntryCard';
+import NotFound from './NotFound';
+import type { DetailData, EntrySummary } from '../types/dataModels';
+
+const H2 = ({ children }: { children: ReactNode }) => (
+  <h2 className="mb-3 text-xl font-bold text-gray-900">{children}</h2>
+);
+
+const BulletList = ({ items }: { items: string[] }) => (
+  <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-gray-800 marker:text-gray-400">
+    {items.map((item) => (
+      <li key={item}>{item}</li>
+    ))}
+  </ul>
+);
+
+/** 本人の担当と、ほかのメンバー・担当者の担当を並べる */
+const RoleSplit = ({
+  detail,
+  entry,
+}: {
+  detail: DetailData;
+  entry: EntrySummary;
+}) => {
+  const mine = Array.isArray(detail.myRole) ? detail.myRole : [];
+  const others = Array.isArray(detail.othersRole) ? detail.othersRole : [];
+  if (mine.length === 0 && others.length === 0) return null;
+  const isTeamWork = others.length > 0;
+  return (
+    <section aria-labelledby="role">
+      <h2 id="role" className="mb-3 text-xl font-bold text-gray-900">
+        {isTeamWork ? '担当の範囲' : '取り組んだこと'}
+      </h2>
+      <div className={`grid gap-4 ${isTeamWork ? 'md:grid-cols-2' : ''}`}>
+        {mine.length > 0 && (
+          <div className="rounded-lg border border-blue-200 bg-blue-50/60 p-4">
+            <h3 className="mb-2 font-semibold text-blue-900">
+              {isTeamWork ? '本人が担当したこと' : '本人がしたこと'}
+            </h3>
+            <BulletList items={mine} />
+          </div>
+        )}
+        {isTeamWork && (
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+            <h3 className="mb-2 font-semibold text-gray-900">
+              ほかのメンバー・担当者
+            </h3>
+            <BulletList items={others} />
+          </div>
+        )}
+      </div>
+      {entry.domain === 'team' && (
+        <p className="mt-2 text-sm text-gray-600">
+          チームの成果と本人の担当を分けて書いている。
+        </p>
+      )}
+    </section>
+  );
+};
+
+const DetailBody = ({
+  detail,
+  entry,
+}: {
+  detail: DetailData;
+  entry: EntrySummary;
+}) => {
+  const facts = Array.isArray(detail.facts) ? detail.facts : [];
+  const outcomes = Array.isArray(detail.outcomes) ? detail.outcomes : [];
+  const sections = Array.isArray(detail.sections) ? detail.sections : [];
+  const tech = Array.isArray(detail.tech) ? detail.tech : [];
+  const notes = Array.isArray(detail.notes) ? detail.notes : [];
+  const images = Array.isArray(detail.images) ? detail.images : [];
+  const videos = Array.isArray(detail.videos) ? detail.videos : [];
+  const links = Array.isArray(detail.links) ? detail.links : [];
+  const related = (Array.isArray(detail.related) ? detail.related : [])
+    .map((id) => getEntry(id))
+    .filter((item): item is EntrySummary => item !== undefined);
+
+  return (
+    <div className="space-y-12">
+      {facts.length > 0 && (
+        <dl className="grid gap-x-6 gap-y-3 rounded-lg border border-gray-200 bg-white p-4 sm:grid-cols-[9rem_1fr]">
+          {facts.map((fact) => (
+            <div key={fact.label} className="contents">
+              <dt className="text-sm font-medium text-gray-600">
+                {fact.label}
+              </dt>
+              <dd className="text-gray-900">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      <section aria-labelledby="overview">
+        <h2 id="overview" className="mb-3 text-xl font-bold text-gray-900">
+          概要
+        </h2>
+        <p className="leading-relaxed text-gray-800">{detail.overview}</p>
+      </section>
+
+      {outcomes.length > 0 && (
+        <section aria-labelledby="outcomes">
+          <h2 id="outcomes" className="mb-3 text-xl font-bold text-gray-900">
+            成果
+          </h2>
+          <ul className="space-y-2">
+            {outcomes.map((outcome) => (
+              <li
+                key={outcome}
+                className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-gray-900"
+              >
+                {outcome}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <RoleSplit detail={detail} entry={entry} />
+
+      {sections.map((section) => (
+        <section key={section.heading}>
+          <H2>{section.heading}</H2>
+          {section.body && (
+            <p className="leading-relaxed text-gray-800">{section.body}</p>
+          )}
+          {Array.isArray(section.items) && section.items.length > 0 && (
+            <div className={section.body ? 'mt-3' : ''}>
+              <BulletList items={section.items} />
+            </div>
+          )}
+        </section>
+      ))}
+
+      {tech.length > 0 && (
+        <section>
+          <H2>使った技術</H2>
+          <dl className="space-y-3">
+            {tech.map((group) => (
+              <div key={group.label}>
+                <dt className="text-sm font-medium text-gray-600">
+                  {group.label}
+                </dt>
+                <dd className="mt-1 flex flex-wrap gap-1.5">
+                  {group.items.map((techItem) => (
+                    <span
+                      key={techItem}
+                      className="rounded-full bg-blue-50 px-2.5 py-0.5 text-sm text-blue-900"
+                    >
+                      {techItem}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {(images.length > 0 || videos.length > 0 || detail.youtube) && (
+        <section>
+          <H2>画像・動画</H2>
+          {detail.youtube && (
+            <div className="mb-4 aspect-video overflow-hidden rounded-lg">
+              <iframe
+                src={detail.youtube}
+                title={`${entry.title}の動画`}
+                className="h-full w-full"
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          )}
+          {videos.map((video) => (
+            <video
+              key={video}
+              src={video}
+              controls
+              preload="none"
+              playsInline
+              className="mb-4 w-full rounded-lg bg-gray-900"
+              style={{ maxHeight: '70vh' }}
+              aria-label={`${entry.title}のデモ動画`}
+            >
+              お使いのブラウザは動画の再生に対応していません。
+            </video>
+          ))}
+          {images.length > 0 && (
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {images.map((image) => (
+                <li key={image.src}>
+                  <figure>
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full rounded-lg border border-gray-200"
+                    />
+                    <figcaption className="mt-1 text-sm text-gray-600">
+                      {image.alt}
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
+      {notes.length > 0 && (
+        <section aria-labelledby="notes">
+          <h2 id="notes" className="mb-3 text-xl font-bold text-gray-900">
+            数値と表記について
+          </h2>
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm">
+            <BulletList items={notes} />
+          </div>
+        </section>
+      )}
+
+      {links.length > 0 && (
+        <section>
+          <H2>リンク</H2>
+          <ul className="flex flex-wrap gap-2">
+            {links.map((link) => (
+              <li key={link.url}>
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-900 hover:bg-gray-50"
+                >
+                  {link.label}
+                  <span aria-hidden="true">↗</span>
+                  <span className="sr-only">（新しいタブで開く）</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section>
+          <H2>関連する作品・活動</H2>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {related.map((item) => (
+              <li key={item.id}>
+                <EntryCard item={item} showTags={false} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+};
 
 /**
- * Document Page - 詳細ページ
- * 個別のプロジェクト詳細や記事を表示するページ
+ * 作品・活動の詳細ページ
  */
 const Document = () => {
   const { id } = useParams<{ id: string }>();
+  const entry = id ? getEntry(id) : undefined;
+  const { detail, loading } = useDetail(entry?.hasDetail ? id : undefined);
 
-  // タイムラインからアイテムを取得
-  const item = id ? getTimelineItem(id) : undefined;
-
-  // 詳細データを動的に読み込み
-  const { detail, loading } = useDetail(id);
-
-  // アイテムが見つからない場合
-  if (!item) {
-    return (
-      <div className="min-h-screen bg-white">
-        <div className="max-w-4xl mx-auto px-4 py-12">
-          <div className="text-center py-16">
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">404</h1>
-            <p className="text-gray-600 mb-8">
-              お探しのページが見つかりませんでした。
-            </p>
-            <Link
-              to="/"
-              className="inline-block px-6 py-3 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
-            >
-              ← Hub に戻る
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
+  if (!entry || !entry.hasDetail) {
+    return <NotFound />;
   }
 
-  // カテゴリラベル
-  const getCategoryLabel = () => {
-    switch (item.category) {
-      case 'project':
-        return { icon: '■', label: 'Project', color: 'text-blue-600' };
-      case 'activity':
-        return { icon: '●', label: 'Activity', color: 'text-green-600' };
-      case 'writing':
-        return { icon: '▲', label: 'Writing', color: 'text-purple-600' };
-      default:
-        return { icon: '○', label: 'Other', color: 'text-gray-600' };
-    }
-  };
-
-  const category = getCategoryLabel();
+  const awards = Array.isArray(entry.awards) ? entry.awards : [];
+  const backHref = `/?domain=${entry.domain}#works`;
 
   return (
-    <>
+    <article className="mx-auto max-w-3xl px-4 py-10">
       <SEO
-        title={`${item.title} | 久米蒼輝`}
-        description={item.summary}
-        keywords={item.tags}
+        title={entry.title}
+        description={entry.summary}
+        path={`/docs/${entry.id}`}
         type="article"
-        url={`https://soki0909.github.io/docs/${id}`}
       />
 
-      <div className="min-h-screen bg-white">
-        <div className="max-w-4xl mx-auto px-4 py-12">
-          {/* Back Link */}
-          <Link
-            to="/"
-            className="inline-flex items-center text-gray-500 hover:text-gray-900 mb-8 font-mono text-sm"
-          >
-            ← cd ../
-          </Link>
-
-          {/* Header */}
-          <header
-            className="mb-12 animate-fade-in-up"
-            style={{ animationDelay: '0.1s', animationFillMode: 'both' }}
-          >
-            {/* Category Badge */}
-            <div className="flex items-center gap-2 mb-4 flex-wrap">
-              <span className={`text-lg ${category.color}`}>
-                {category.icon}
-              </span>
-              <span className="text-sm font-medium text-gray-500">
-                {category.label}
-              </span>
-              <span className="text-sm text-gray-400 font-mono">
-                {item.date}
-              </span>
-
-              {/* Development Type Badge */}
-              {!loading && detail?.content?.developmentType && (
-                <span
-                  className={`px-2 py-1 text-xs font-medium rounded ${
-                    detail.content.developmentType === 'team'
-                      ? 'bg-blue-100 text-blue-700'
-                      : 'bg-purple-100 text-purple-700'
-                  }`}
-                >
-                  {detail.content.developmentType === 'team'
-                    ? '👥 チーム開発'
-                    : '🧑 個人開発'}
-                </span>
-              )}
-
-              {/* Team Size */}
-              {!loading &&
-                detail?.content?.developmentType === 'team' &&
-                detail?.content?.teamSize && (
-                  <span className="text-xs text-gray-500 font-mono">
-                    {detail.content.teamSize}
-                  </span>
-                )}
-            </div>
-
-            {/* Title */}
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              {item.title}
-            </h1>
-
-            {/* Summary */}
-            <p className="text-lg text-gray-600 leading-relaxed">
-              {item.summary}
-            </p>
-
-            {/* Tags */}
-            {item.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 mt-6">
-                {item.tags.map((tag, index) => (
-                  <span
-                    key={index}
-                    className="px-3 py-1 text-sm font-medium text-gray-600 bg-gray-100 rounded-full"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            )}
-          </header>
-
-          {/* Content Area */}
-          <main className="space-y-8">
-            {loading ? (
-              <div className="bg-gray-50 rounded-lg p-8 text-center">
-                <p className="text-gray-500">読み込み中...</p>
-              </div>
-            ) : detail ? (
-              <>
-                {/* Links */}
-                {detail.links && Object.keys(detail.links).length > 0 && (
-                  <AnimatedSection animation="fade-up">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                      <span className="font-mono text-gray-400">{'# '}</span>
-                      リンク
-                    </h2>
-                    <div className="flex flex-wrap gap-3">
-                      {detail.links.github && (
-                        <a
-                          href={detail.links.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
-                        >
-                          GitHub ↗
-                        </a>
-                      )}
-                      {/* 複数のGitHubリンク (github_xxx形式) */}
-                      {Object.entries(detail.links)
-                        .filter(
-                          ([key]) =>
-                            key.startsWith('github_') && key !== 'github'
-                        )
-                        .map(([key, url]) => {
-                          const label = key
-                            .replace('github_', '')
-                            .split('_')
-                            .map(
-                              (word) =>
-                                word.charAt(0).toUpperCase() + word.slice(1)
-                            )
-                            .join(' ');
-                          return (
-                            <a
-                              key={key}
-                              href={url as string}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-colors"
-                            >
-                              GitHub ({label}) ↗
-                            </a>
-                          );
-                        })}
-                      {detail.links.demo && (
-                        <a
-                          href={detail.links.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                        >
-                          Demo ↗
-                        </a>
-                      )}
-                      {detail.links.youtube && (
-                        <a
-                          href={detail.links.youtube}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
-                        >
-                          YouTube ↗
-                        </a>
-                      )}
-                      {detail.links.slides && (
-                        <a
-                          href={detail.links.slides}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
-                        >
-                          Slides ↗
-                        </a>
-                      )}
-                      {detail.links.article && (
-                        <a
-                          href={detail.links.article}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-                        >
-                          Article ↗
-                        </a>
-                      )}
-                      {detail.links.official && (
-                        <a
-                          href={detail.links.official}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors"
-                        >
-                          公式 ↗
-                        </a>
-                      )}
-                    </div>
-                  </AnimatedSection>
-                )}
-
-                {/* Overview */}
-                {detail.content.overview && (
-                  <AnimatedSection animation="fade-up">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                      <span className="font-mono text-gray-400">{'# '}</span>
-                      概要
-                    </h2>
-                    <p className="text-gray-700 leading-relaxed">
-                      {detail.content.overview}
-                    </p>
-                  </AnimatedSection>
-                )}
-
-                {/* Development Period */}
-                {detail.content.developmentPeriod && (
-                  <AnimatedSection animation="fade-up">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                      <span className="font-mono text-gray-400">{'# '}</span>
-                      開発期間
-                    </h2>
-                    <p className="text-gray-700 leading-relaxed">
-                      {detail.content.developmentPeriod}
-                    </p>
-                  </AnimatedSection>
-                )}
-
-                {/* Period (活動期間) */}
-                {detail.content.period && (
-                  <AnimatedSection animation="fade-up">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                      <span className="font-mono text-gray-400">{'# '}</span>
-                      活動期間
-                    </h2>
-                    <p className="text-gray-700 leading-relaxed">
-                      {detail.content.period}
-                    </p>
-                  </AnimatedSection>
-                )}
-
-                {/* My Role */}
-                {detail.content.myRole && (
-                  <AnimatedSection animation="fade-up">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                      <span className="font-mono text-gray-400">{'# '}</span>
-                      担当業務
-                    </h2>
-                    <p className="text-gray-700 leading-relaxed">
-                      {detail.content.myRole}
-                    </p>
-                  </AnimatedSection>
-                )}
-
-                {/* Highlights */}
-                {detail.content.highlights &&
-                  detail.content.highlights.length > 0 && (
-                    <AnimatedSection animation="fade-up">
-                      <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                        <span className="font-mono text-gray-400">{'# '}</span>
-                        ハイライト
-                      </h2>
-                      <ul className="space-y-2">
-                        {detail.content.highlights.map((highlight, index) => (
-                          <li
-                            key={index}
-                            className="flex items-start gap-3 text-gray-700"
-                          >
-                            <span className="text-blue-500 mt-1">▸</span>
-                            {highlight}
-                          </li>
-                        ))}
-                      </ul>
-                    </AnimatedSection>
-                  )}
-
-                {/* Technologies */}
-                {detail.content.technologies && (
-                  <AnimatedSection animation="fade-up">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                      <span className="font-mono text-gray-400">{'# '}</span>
-                      使用技術
-                    </h2>
-                    <div className="space-y-4">
-                      {Object.entries(detail.content.technologies).map(
-                        ([category, techs]) => (
-                          <div key={category}>
-                            <h3 className="text-sm font-medium text-gray-500 uppercase mb-2">
-                              {category}
-                            </h3>
-                            <div className="flex flex-wrap gap-2">
-                              {techs.map((tech, index) => (
-                                <span
-                                  key={index}
-                                  className="px-3 py-1 text-sm bg-blue-50 text-blue-700 rounded-full"
-                                >
-                                  {tech}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        )
-                      )}
-                    </div>
-                  </AnimatedSection>
-                )}
-
-                {/* Architecture */}
-                {detail.content.architecture && (
-                  <AnimatedSection animation="fade-up">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                      <span className="font-mono text-gray-400">{'# '}</span>
-                      アーキテクチャ
-                    </h2>
-                    {detail.content.architecture.overview && (
-                      <p className="text-gray-700 leading-relaxed mb-4">
-                        {detail.content.architecture.overview}
-                      </p>
-                    )}
-                    {detail.content.architecture.layers &&
-                      detail.content.architecture.layers.length > 0 && (
-                        <div className="space-y-4">
-                          {detail.content.architecture.layers.map(
-                            (layer, index) => (
-                              <div
-                                key={index}
-                                className="bg-gray-50 rounded-lg p-4"
-                              >
-                                <h3 className="font-semibold text-gray-900 mb-2">
-                                  {layer.name}
-                                </h3>
-                                <p className="text-gray-600 text-sm mb-2">
-                                  {layer.description}
-                                </p>
-                                {layer.technologies &&
-                                  layer.technologies.length > 0 && (
-                                    <div className="flex flex-wrap gap-1">
-                                      {layer.technologies.map((tech, i) => (
-                                        <span
-                                          key={i}
-                                          className="px-2 py-0.5 text-xs bg-blue-100 text-blue-700 rounded"
-                                        >
-                                          {tech}
-                                        </span>
-                                      ))}
-                                    </div>
-                                  )}
-                              </div>
-                            )
-                          )}
-                        </div>
-                      )}
-                  </AnimatedSection>
-                )}
-
-                {/* Devices */}
-                {detail.content.devices &&
-                  detail.content.devices.length > 0 && (
-                    <AnimatedSection animation="fade-up">
-                      <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                        <span className="font-mono text-gray-400">{'# '}</span>
-                        デバイス
-                      </h2>
-                      <div className="space-y-4">
-                        {detail.content.devices.map((device, index) => (
-                          <div
-                            key={index}
-                            className="bg-gray-50 rounded-lg p-4"
-                          >
-                            <h3 className="font-semibold text-gray-900 mb-2">
-                              {device.name}
-                            </h3>
-                            <p className="text-gray-600 text-sm mb-3">
-                              {device.description}
-                            </p>
-                            {device.features && device.features.length > 0 && (
-                              <div className="mb-2">
-                                <span className="text-xs font-medium text-gray-500">
-                                  特徴:
-                                </span>
-                                <ul className="mt-1 space-y-1">
-                                  {device.features.map((feature, i) => (
-                                    <li
-                                      key={i}
-                                      className="text-sm text-gray-700 flex items-start gap-2"
-                                    >
-                                      <span className="text-blue-500">•</span>
-                                      {feature}
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
-                            {device.effects && device.effects.length > 0 && (
-                              <div className="mt-2">
-                                <span className="text-xs font-medium text-gray-500">
-                                  エフェクト:
-                                </span>
-                                <ul className="mt-1 space-y-1">
-                                  {device.effects.map((effect, i) => (
-                                    <li
-                                      key={i}
-                                      className="text-sm text-gray-700 flex items-start gap-2"
-                                    >
-                                      <span className="text-purple-500">▸</span>
-                                      {effect}
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </AnimatedSection>
-                  )}
-
-                {/* Features */}
-                {detail.content.features &&
-                  detail.content.features.length > 0 && (
-                    <AnimatedSection animation="fade-up">
-                      <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                        <span className="font-mono text-gray-400">{'# '}</span>
-                        機能
-                      </h2>
-                      <div className="space-y-4">
-                        {detail.content.features.map((feature, index) => (
-                          <div
-                            key={index}
-                            className="border-l-2 border-blue-400 pl-4"
-                          >
-                            <h3 className="font-semibold text-gray-900 mb-1">
-                              {feature.title}
-                            </h3>
-                            <p className="text-gray-600 text-sm">
-                              {feature.description}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </AnimatedSection>
-                  )}
-
-                {/* Courses (履修科目) */}
-                {detail.content.courses &&
-                  detail.content.courses.length > 0 && (
-                    <AnimatedSection animation="fade-up">
-                      <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                        <span className="font-mono text-gray-400">{'# '}</span>
-                        履修科目
-                      </h2>
-                      <div className="space-y-4">
-                        {detail.content.courses.map((course, index) => (
-                          <div
-                            key={index}
-                            className="border-l-2 border-green-400 pl-4"
-                          >
-                            <h3 className="font-semibold text-gray-900 mb-1">
-                              {course.name}
-                            </h3>
-                            <p className="text-gray-600 text-sm">
-                              {course.description}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </AnimatedSection>
-                  )}
-
-                {/* Media - Images */}
-                {detail.media?.images && detail.media.images.length > 0 && (
-                  <AnimatedSection animation="fade-up">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                      <span className="font-mono text-gray-400">{'# '}</span>
-                      スクリーンショット
-                    </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {detail.media.images.map((image, index) => (
-                        <img
-                          key={index}
-                          src={image}
-                          alt={`Screenshot ${index + 1}`}
-                          className="rounded-lg shadow-md w-full h-auto"
-                          loading="lazy"
-                        />
-                      ))}
-                    </div>
-                  </AnimatedSection>
-                )}
-
-                {/* Media - Videos */}
-                {detail.media?.videos && detail.media.videos.length > 0 && (
-                  <AnimatedSection animation="fade-up">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                      <span className="font-mono text-gray-400">{'# '}</span>
-                      デモ動画
-                    </h2>
-                    <div className="space-y-4">
-                      {detail.media.videos.map((video, index) => (
-                        <video
-                          key={index}
-                          src={video}
-                          controls
-                          className="rounded-lg shadow-md w-full"
-                          style={{ maxHeight: '70vh', objectFit: 'contain' }}
-                        >
-                          お使いのブラウザは動画再生に対応していません。
-                        </video>
-                      ))}
-                    </div>
-                  </AnimatedSection>
-                )}
-
-                {/* Media - YouTube */}
-                {detail.media?.youtube && (
-                  <AnimatedSection animation="fade-up">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                      <span className="font-mono text-gray-400">{'# '}</span>
-                      動画
-                    </h2>
-                    <div className="aspect-video">
-                      <iframe
-                        src={detail.media.youtube}
-                        title="YouTube video"
-                        className="w-full h-full rounded-lg shadow-md"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      />
-                    </div>
-                  </AnimatedSection>
-                )}
-
-                {/* Challenges */}
-                {detail.content.challenges &&
-                  detail.content.challenges.length > 0 && (
-                    <AnimatedSection animation="fade-up">
-                      <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                        <span className="font-mono text-gray-400">{'# '}</span>
-                        技術的な課題
-                      </h2>
-                      <ul className="space-y-2">
-                        {detail.content.challenges.map((challenge, index) => (
-                          <li
-                            key={index}
-                            className="flex items-start gap-3 text-gray-700"
-                          >
-                            <span className="text-orange-500 mt-1">⚠</span>
-                            {challenge}
-                          </li>
-                        ))}
-                      </ul>
-                    </AnimatedSection>
-                  )}
-
-                {/* Learned */}
-                {detail.content.learned &&
-                  detail.content.learned.length > 0 && (
-                    <AnimatedSection animation="fade-up">
-                      <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                        <span className="font-mono text-gray-400">{'# '}</span>
-                        学んだこと
-                      </h2>
-                      <ul className="space-y-2">
-                        {detail.content.learned.map((learn, index) => (
-                          <li
-                            key={index}
-                            className="flex items-start gap-3 text-gray-700"
-                          >
-                            <span className="text-green-500 mt-1">✓</span>
-                            {learn}
-                          </li>
-                        ))}
-                      </ul>
-                    </AnimatedSection>
-                  )}
-
-                {/* Impact */}
-                {detail.content.impact && (
-                  <AnimatedSection animation="fade-up">
-                    <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                      <span className="font-mono text-gray-400">{'# '}</span>
-                      インパクト
-                    </h2>
-                    <p className="text-gray-700 leading-relaxed">
-                      {detail.content.impact}
-                    </p>
-                  </AnimatedSection>
-                )}
-
-                {/* Activities */}
-                {detail.content.activities &&
-                  detail.content.activities.length > 0 && (
-                    <AnimatedSection animation="fade-up">
-                      <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                        <span className="font-mono text-gray-400">{'# '}</span>
-                        活動内容
-                      </h2>
-                      <ul className="space-y-2">
-                        {detail.content.activities.map((activity, index) => (
-                          <li
-                            key={index}
-                            className="flex items-start gap-3 text-gray-700"
-                          >
-                            <span className="text-blue-500 mt-1">▸</span>
-                            {activity}
-                          </li>
-                        ))}
-                      </ul>
-                    </AnimatedSection>
-                  )}
-
-                {/* Achievements */}
-                {detail.content.achievements &&
-                  detail.content.achievements.length > 0 && (
-                    <AnimatedSection animation="fade-up">
-                      <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                        <span className="font-mono text-gray-400">{'# '}</span>
-                        実績
-                      </h2>
-                      <ul className="space-y-2">
-                        {detail.content.achievements.map(
-                          (achievement, index) => (
-                            <li
-                              key={index}
-                              className="flex items-start gap-3 text-gray-700"
-                            >
-                              <span className="text-amber-500 mt-1">🏆</span>
-                              {achievement}
-                            </li>
-                          )
-                        )}
-                      </ul>
-                    </AnimatedSection>
-                  )}
-
-                {/* Responsibilities */}
-                {detail.content.responsibilities &&
-                  detail.content.responsibilities.length > 0 && (
-                    <AnimatedSection animation="fade-up">
-                      <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                        <span className="font-mono text-gray-400">{'# '}</span>
-                        担当業務
-                      </h2>
-                      <ul className="space-y-2">
-                        {detail.content.responsibilities.map(
-                          (responsibility, index) => (
-                            <li
-                              key={index}
-                              className="flex items-start gap-3 text-gray-700"
-                            >
-                              <span className="text-indigo-500 mt-1">◆</span>
-                              {responsibility}
-                            </li>
-                          )
-                        )}
-                      </ul>
-                    </AnimatedSection>
-                  )}
-              </>
-            ) : (
-              <div className="bg-gray-50 rounded-lg p-8 text-center">
-                <p className="text-gray-500 font-mono text-sm">
-                  {'# '}詳細データは準備中です
-                </p>
-              </div>
-            )}
-          </main>
-
-          {/* External Link (from timeline.json) */}
-          {item.externalLink && (
-            <div className="mt-8">
-              <a
-                href={item.externalLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
-              >
-                外部リンクを開く
-                <span>↗</span>
-              </a>
-            </div>
-          )}
-
-          {/* Back to Hub */}
-          <div className="mt-16 pt-8 border-t border-gray-200">
+      <nav aria-label="パンくずリスト" className="text-sm">
+        <ol className="flex flex-wrap items-center gap-1 text-gray-600">
+          <li>
             <Link
               to="/"
-              className="inline-flex items-center text-gray-500 hover:text-gray-900 font-mono text-sm"
+              className="underline-offset-4 hover:text-gray-900 hover:underline"
             >
-              ← Hub に戻る
+              トップ
             </Link>
-          </div>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <Link
+              to={backHref}
+              className="underline-offset-4 hover:text-gray-900 hover:underline"
+            >
+              作品・活動
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="text-gray-900">
+            {entry.title}
+          </li>
+        </ol>
+      </nav>
+
+      <header className="mt-6 border-b border-gray-200 pb-8">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-gray-600">
+          <DomainBadge domain={entry.domain} />
+          <span>{entry.period}</span>
+          {entry.status && (
+            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700">
+              {entry.status}
+            </span>
+          )}
         </div>
+        <h1 className="mt-3 text-3xl font-bold leading-tight text-gray-900 md:text-4xl">
+          {entry.title}
+        </h1>
+        <p className="mt-3 text-lg leading-relaxed text-gray-700">
+          {entry.summary}
+        </p>
+        {awards.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label="受賞・選出">
+            {awards.map((award) => (
+              <li
+                key={award}
+                className="rounded-md bg-amber-50 px-2.5 py-1 text-sm font-medium text-amber-900 ring-1 ring-inset ring-amber-200"
+              >
+                {award}
+              </li>
+            ))}
+          </ul>
+        )}
+      </header>
+
+      <div className="mt-8">
+        {loading ? (
+          <p
+            className="rounded-lg bg-gray-50 p-8 text-center text-gray-600"
+            role="status"
+          >
+            読み込み中…
+          </p>
+        ) : detail ? (
+          <DetailBody detail={detail} entry={entry} />
+        ) : (
+          <p className="rounded-lg bg-gray-50 p-8 text-center text-gray-600">
+            詳細を読み込めなかった。
+            {getEntryHref(entry) && (
+              <Link to="/" className="ml-1 underline">
+                トップへ戻る
+              </Link>
+            )}
+          </p>
+        )}
       </div>
-    </>
+
+      <div className="mt-16 border-t border-gray-200 pt-6">
+        <Link
+          to={backHref}
+          className="text-sm text-gray-700 underline-offset-4 hover:text-gray-900 hover:underline"
+        >
+          ← 作品・活動の一覧へ戻る
+        </Link>
+      </div>
+    </article>
   );
 };
 

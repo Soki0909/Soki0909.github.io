@@ -1,264 +1,248 @@
 {
-  "personal": {
-    "name": "久米蒼輝",
-    "nameEn": "KUME Soki",
-    "nameReading": "くめ そうき",
-    "birthPlace": "滋賀県大津市",
-    "birthPlaceEn": "Otsu, Shiga Prefecture",
-    "birthday": "9月9日",
-    "birthdayEn": "September 9th"
-  },
-  "education": {
-    "university": "金沢工業大学 工学部 情報工学科 3年",
-    "universityEn": "Kanazawa Institute of Technology",
-    "universityNameJa": "金沢工業大学",
-    "location": {
-      "region": "石川県",
-      "locality": "野々市市"
+  "name": "久米 蒼輝",
+  "nameEn": "KUME Soki",
+  "nameReading": "くめ そうき",
+  "birthPlace": "滋賀県大津市",
+  "birthday": "9月9日",
+  "affiliation": "金沢工業大学 工学部 情報工学科 4年",
+  "nextStep": "2027年4月 金沢工業大学大学院 工学研究科 情報工学専攻（博士前期課程）に進学予定",
+  "intro": [
+    "金沢工業大学 情報工学科の4年生。ハッカソンでのチーム開発を中心に、身近な不便を解決するツールづくり、学内イベントの企画・運営、教育実習や学習支援に取り組んできた。",
+    "チーム開発では、課題の整理と要件定義、システム全体の設計、複数の端末をつなぐ通信の実装を担当することが多い。READMEや技術仕様書を書き、チームの成果を人に伝わる形にまとめることも大事にしている。"
+  ],
+  "keyFacts": [
+    {
+      "label": "ハッカソンでの受賞作品",
+      "value": "6作品",
+      "note": "2025〜2026年。いずれもチームでの受賞"
     },
-    "details": {
-      "url": "https://www.kanazawa-it.ac.jp/",
-      "departmentDescription": "情報技術の基礎から応用まで幅広く学ぶ学科。AI・機械学習、ソフトウェア工学、データサイエンス、情報セキュリティなど現代社会で求められる情報技術を総合的に習得",
-      "startYear": "2023",
-      "expectedGraduationYear": "2027",
-      "department": "工学部 情報工学科",
-      "jobTitle": "情報工学科学生",
-      "currentStatus": "3年次在学中（大学院進学予定）",
-      "academicFocus": [
-        "AI・機械学習（深層学習、画像処理）",
-        "音響信号処理（MATLAB活用）",
-        "ソフトウェア工学（Web開発、システム設計）",
-        "IoTシステム（組込み・通信制御）"
-      ],
-      "gpa": "学科290人中2位の成績を維持",
-      "honors": [
-        "学業優秀者表彰候補",
-        "JPHACKS 2025 審査委員特別賞・Innovator認定・企業賞3冠",
-        "Hackit 2025 最優秀賞（賞金5万円）"
-      ]
+    { "label": "学業成績", "value": "GPA 3.70", "note": "学科290人中2位" },
+    { "label": "学長褒賞", "value": "16個" },
+    {
+      "label": "教育実習で担当した授業",
+      "value": "17回",
+      "note": "通常授業16回と研究授業1回"
     }
-  },
-  "mission": {
-    "title": "エンジニアとしての価値提案",
-    "content": "AI・Web開発・IoT・音響技術の幅広いスキルセットで、チームの課題解決に貢献し、技術力と人間力で組織に価値を創造します",
-    "description": "JPHACKS 2025審査委員特別賞、Hackit 2025最優秀賞、68名組織サブリーダー、paiza Aランクの実績が、即戦力としての実力を証明しています。"
-  },
-  "principles": {
-    "actionPrinciple": {
-      "title": "行動理念",
-      "quote": "「やっておけばよかった」という後悔だけはしたくない",
-      "description": "その想いが、私を突き動かす原動力です。数学、電気、情報、ロボット、教育、デザイン、そして音響。興味の赴くままに飛び込んできました。「後悔しない」ための挑戦は、これからも続きます。"
+  ],
+  "keyFactsAsOf": "数値は2026年11月時点。",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/Soki0909" },
+    { "label": "X", "url": "https://x.com/9meeeeee" },
+    { "label": "note", "url": "https://note.com/9me" },
+    {
+      "label": "Mathlog",
+      "url": "https://mathlog.info/users/raIAdq0dpjYVwcKxGPieX40gx5n1"
+    }
+  ],
+  "email": "c1302855@st.kanazawa-it.ac.jp",
+  "statement": "テクノロジーの力で、一人ひとりの「できない」を「できる」に変え、誰もが自分の可能性を最大限に発揮できる世界をつくる。",
+  "education": [
+    {
+      "period": "2020年4月〜2023年3月",
+      "text": "滋賀県立瀬田工業高等学校 電気科"
     },
-    "strengths": {
-      "title": "即戦力としての強み",
-      "quote": "技術力・実績・チームワークで組織に価値を創造します",
-      "description": "JPHACKS 2025審査委員特別賞（全国144チーム中16チーム選出）、Hackit 2025最優秀賞、68名組織運営、paiza Aランクの実績が示す通り、技術的なスキルとリーダーシップ、そして幅広い課題解決能力を兼ね備えています。",
-      "items": [
-        {
-          "icon": "🏆",
-          "title": "全国規模の実績で証明された技術力",
-          "description": "JPHACKS 2025 審査委員特別賞・企業賞3冠、Hackit 2025最優秀賞、paiza Aランク",
-          "color": "blue"
-        },
-        {
-          "icon": "👥",
-          "title": "68名組織での実践的リーダーシップ",
-          "description": "3年間継続でのサブリーダー・安全活動リーダー・新入生教育経験",
-          "color": "green"
-        },
-        {
-          "icon": "🌐",
-          "title": "フルスタック対応の幅広いスキルセット",
-          "description": "React/TypeScript/FastAPI/IoT/音響技術の複合的専門性",
-          "color": "purple"
-        }
-      ]
+    { "period": "2023年4月", "text": "金沢工業大学 工学部 情報工学科に入学" },
+    { "period": "2026年11月", "text": "同学科 4年に在学中" },
+    { "period": "2027年3月", "text": "同学科を卒業見込み" },
+    {
+      "period": "2027年4月",
+      "text": "金沢工業大学大学院 工学研究科 情報工学専攻（博士前期課程）に進学予定"
     }
+  ],
+  "academics": {
+    "asOf": "2026年11月時点の値。",
+    "items": [
+      { "label": "GPA", "value": "3.70" },
+      { "label": "学科での順位", "value": "290人中2位" },
+      {
+        "label": "修得単位数",
+        "value": "189単位",
+        "note": "4年前期終了時点。教職課程の単位を含む"
+      },
+      { "label": "学長褒賞", "value": "16個" },
+      {
+        "label": "数学関連科目",
+        "value": "2年次までに履修",
+        "note": "自分が履修できる大学の数学関連科目をすべて履修した"
+      },
+      {
+        "label": "数理リテラシー特別講座",
+        "value": "全16講座",
+        "note": "2年次の夏までに受講。通常の授業とは別の講座"
+      },
+      { "label": "サブメジャー", "value": "メディア情報学科" }
+    ]
   },
-  "selfIntroduction": {
-    "title": "140字自己紹介",
-    "content": "JPHACKS 2025審査委員特別賞・企業賞3冠、Hackit 2025最優秀賞受賞。68名組織サブリーダーとしてリーダーシップも発揮。React/TypeScript/FastAPIでのフルスタック開発から、IoTシステム・音響信号処理まで幅広く対応。2027年3月卒業予定です。"
+  "teachingLicense": {
+    "status": "取得予定",
+    "items": [
+      "中学校教諭一種免許状（数学）",
+      "高等学校教諭一種免許状（数学）",
+      "高等学校教諭一種免許状（情報）",
+      "高等学校教諭一種免許状（工業）"
+    ]
   },
-  "personalityType": {
-    "result": "自由さと計画性をバランスよく持ち、冷静で誠実な協調型タイプ",
-    "description": "柔軟性と組織性を併せ持ち、チームワークを重視しながらも独自の視点を大切にする"
+  "certifications": {
+    "note": "高校在学中までに取得したもの。取得時期は本人の記録による。",
+    "items": [
+      { "name": "第二種電気工事士", "when": "2021年8月" },
+      { "name": "情報技術検定1級", "when": "2022年2月" },
+      { "name": "3級電子機器組立て技能士", "when": "2022年3月" },
+      { "name": "実用数学技能検定 準1級", "when": "2022年10月" },
+      { "name": "危険物取扱者 乙種第4類", "when": "2023年3月" },
+      { "name": "ITパスポート試験", "when": "高校2年の冬" },
+      { "name": "実用数学技能検定 2級", "when": "高校2年の春ごろ" },
+      { "name": "日本漢字能力検定 準2級", "when": "高校1年の冬" },
+      { "name": "計算技術検定 3級", "when": "高校1年の夏" },
+      { "name": "実用数学技能検定 3級", "when": "中学生のとき" }
+    ],
+    "extra": "EMaTの全分野で偏差値60以上という過去の記録がある。"
   },
+  "skills": {
+    "note": "AIのコーディング支援を活用しながら、開発で使ってきた言語と技術。すべてを同じ深さで扱えるという意味ではない。各作品で本人が担当した範囲は、作品のページに書いている。",
+    "groups": [
+      {
+        "label": "言語",
+        "items": [
+          "Python",
+          "TypeScript",
+          "JavaScript",
+          "Kotlin",
+          "Java",
+          "C",
+          "C++",
+          "C#",
+          "Rust",
+          "Dart",
+          "MATLAB"
+        ]
+      },
+      {
+        "label": "アプリ・Web",
+        "items": [
+          "React",
+          "Jetpack Compose",
+          "Flutter",
+          "Tauri",
+          ".NET（WPF）",
+          "Chrome拡張機能"
+        ]
+      },
+      {
+        "label": "サーバー・クラウド",
+        "items": [
+          "FastAPI",
+          "Node.js",
+          "Express",
+          "Firebase",
+          "Google Cloud Run"
+        ]
+      },
+      {
+        "label": "通信",
+        "items": ["BLE", "WebSocket", "WebRTC", "UDP", "MQTT", "REST API"]
+      },
+      {
+        "label": "AI・画像処理",
+        "items": [
+          "MediaPipe",
+          "OpenCV",
+          "Gemini API",
+          "EfficientSAM",
+          "TensorFlow / Keras"
+        ]
+      },
+      {
+        "label": "ハードウェア",
+        "items": ["Raspberry Pi", "ESP32", "ESP-12E", "Arduino", "LEGO EV3"]
+      },
+      {
+        "label": "数学・音・3D",
+        "items": ["Manim", "MATLAB", "OpenGL", "Blender"]
+      },
+      {
+        "label": "チームでの開発",
+        "items": [
+          "Git / GitHub",
+          "Issue・PRでのレビュー",
+          "README・仕様書・ADR",
+          "Slack",
+          "Notion",
+          "Canva"
+        ]
+      },
+      { "label": "AIの開発支援", "items": ["Claude Code", "Codex"] }
+    ]
+  },
+  "approach": [
+    {
+      "title": "課題から考える",
+      "body": "誰が何に困っているのか、課題と解決策が対応しているのかを先に確かめる。"
+    },
+    {
+      "title": "全体を設計する",
+      "body": "端末、通信、API、ハードウェア、利用者の操作を見渡して、実現できる構成にする。"
+    },
+    {
+      "title": "まず動くものを作る",
+      "body": "限られた期間では、実際に動く体験を先に成り立たせる。"
+    },
+    {
+      "title": "安定させる",
+      "body": "デモの瞬間だけでなく、誤検知、通信、入力、例外の扱いまで調整する。"
+    },
+    {
+      "title": "文書にして伝える",
+      "body": "仕様書とREADMEを整え、作った意図、担当、構成をほかの人が理解できるようにする。"
+    }
+  ],
+  "values": [
+    {
+      "title": "興味があれば、とりあえず挑戦してみる",
+      "body": "「やっておけばよかった」と後悔しないように、経験のない分野でも実際に取り組んで、自分に合うかを確かめてきた。数学、電気、情報、ロボット、教育、デザイン、音響と、関心を持った分野に順に手を広げてきた。"
+    },
+    {
+      "title": "チームの全員にとってよい経験にする",
+      "body": "速さだけを求めて得意な人がすべて進め、ほかの人が置いていかれる状態は避けたい。全員に話を振り、決めた理由を共有し、納得できているかを表情や反応からも確かめる。一方で、参加するなら勝ちたいとも考えている。"
+    },
+    {
+      "title": "相手が何を知りたいかから考える",
+      "body": "以前は人前で話すのが苦手だった。学生ステーションの仕事で人と話す機会を増やし、「自分がうまく話せるか」より「相手が何を知りたいか」を考えるようにしたことで、説明の組み立て方が変わった。"
+    }
+  ],
   "turningPoints": [
     {
-      "title": "高校時代の友人への数学指導",
-      "icon": "📚",
-      "description": "友人が「全然わからない」と頭を抱えていた問題を、私の説明で「そういうことか！」と顔を輝かせる瞬間。その「できない」が「できる」に変わる場面に立ち会うことに大きな喜びを感じ、人の可能性を広げることへの情熱が芽生えました。"
+      "title": "高校時代、友人に数学を教えたこと",
+      "body": "友人が「全然わからない」と悩んでいた問題を説明したとき、「そういうことか」と分かってもらえた。「できない」が「できる」に変わる場面に立ち会うことに喜びを感じ、人の可能性を広げることに関心を持った。"
     },
     {
-      "title": "介護等体験での価値観変化",
-      "icon": "🤝",
-      "description": "障がいのある方々との体験活動で、当初は「自分とは違う特別な存在」だと感じていました。しかし、彼らと過ごす中で気づいたのは、彼らは「できない」のではなく、「『できる』に至るまでのプロセスが少し違うだけ、少し長いだけ」だということでした。"
+      "title": "介護等体験で考えが変わったこと",
+      "body": "障がいのある方々と過ごす体験で、最初は自分とは違う存在だと感じていた。一緒に過ごすうちに、「できない」のではなく、「できる」に至るまでの過程が少し違う、少し長いだけだと気づいた。"
     }
   ],
-  "achievements": [
+  "hobbies": [
     {
-      "icon": "🎖️",
-      "title": "JPHACKS 2025",
-      "subtitle": "審査委員特別賞・Innovator認定・企業賞3冠",
-      "description": "4DX@HOME - 自宅で映画館の4DX体験を再現。WebSocket + MQTT + Cloud Runによる200ms精度の同期システムを担当",
-      "color": "bg-purple-500",
-      "organizer": "JPHACKS組織委員会",
-      "eventDates": {
-        "startDate": "2025-10-11",
-        "endDate": "2025-11-09"
-      },
-      "details": {
-        "participants": "全国144チーム461名参加",
-        "teamSize": "4名",
-        "myRole": "FastAPI/Cloud RunによるAPIサーバー設計・構築、WebSocket通信制御、フロント〜デバイス間の通信アーキテクチャ全体設計",
-        "technologies": [
-          "React",
-          "TypeScript",
-          "FastAPI",
-          "Cloud Run",
-          "WebSocket",
-          "MQTT",
-          "Raspberry Pi",
-          "ESP-12E"
-        ],
-        "achievement": "全国16チームのファイナリストに選出、東京大学での決勝で審査委員特別賞・企業賞3冠を獲得",
-        "awards": [
-          "審査委員特別賞",
-          "Innovator認定",
-          "株式会社PLAY賞",
-          "株式会社東海理化賞",
-          "ULSコンサルティング株式会社賞"
-        ]
-      }
+      "title": "Beatbox",
+      "body": "ドラム、ベース、ハイハット、効果音などを組み合わせて、即興でビートを作る。音への関心は、音響の授業やMATLABでの曲づくりにもつながった。"
     },
     {
-      "icon": "🏆",
-      "title": "Hackit 2025ハッカソン",
-      "subtitle": "最優秀賞受賞（賞金5万円）",
-      "description": "Sleep Buster - みんなの朝を『つなぐ』アラームアプリ。5人チーム（3年生3名、1年生2名）でWebRTC通信とルーム機能開発を担当",
-      "color": "bg-yellow-500",
-      "organizer": "Hackit実行委員会",
-      "eventDates": {
-        "startDate": "2025-08-02",
-        "endDate": "2025-08-04"
-      },
-      "details": {
-        "participants": "全8チーム参加",
-        "teamSize": "5名（3年生3名、1年生2名）",
-        "myRole": "WebRTC映像通信システム開発、1年生とのペアプログラミングによるルーム機能実装",
-        "technologies": [
-          "Android",
-          "Kotlin",
-          "Jetpack Compose",
-          "WebRTC",
-          "SkyWay",
-          "Firebase",
-          "EV3"
-        ],
-        "achievement": "ハードウェア・ソフトウェア連携の革新性で最高評価を獲得",
-        "teamExperience": "5名中3名がAndroidアプリ初開発、残り2名も授業でJavaを触った程度。全員がハッカソン初参加"
-      }
+      "title": "立体パズル",
+      "body": "ルービックキューブなどの立体パズルを、構造や法則を見つけながら解くのが好き。"
     },
     {
-      "icon": "🤖",
-      "title": "RCJ2025 Open Challenge",
-      "subtitle": "研究開発部門・上位リーグ3位",
-      "description": "「mimi Connect」アプリと先回りロボットシステム開発。Mobile Cloud AI担当・プレゼンテーション・新入生教育",
-      "color": "bg-blue-500",
-      "organizer": "RoboCup日本委員会",
-      "eventDates": {
-        "startDate": "2025-05-03",
-        "endDate": "2025-05-05"
-      },
-      "details": {
-        "competition": "RoboCup Japan Open 2025 Open Challenge（研究開発部門）",
-        "teamSize": "68名（ソフト班37名・回路班18名・機構班13名）",
-        "myRole": "Mobile Cloud AI開発・プレゼンテーション・新入生教育",
-        "technologies": [
-          "Flutter・React Native アプリ開発",
-          "Firebase・Cloud Run・Firestore",
-          "AI予測・ランダムフォレスト機械学習",
-          "ROS・音声認識・ロボット制御"
-        ],
-        "achievement": "上位リーグ3位・「家族の一員として一緒に暮らす」先回りロボット発表"
-      }
+      "title": "PC操作の効率化",
+      "body": "マウスを使わずに済む操作を考え、ショートカットの設定や自作のツールで日々の操作を少しずつ改善している。",
+      "links": [
+        { "label": "Shortcut Manager", "url": "/docs/shortcut-manager" },
+        { "label": "Chrome拡張機能", "url": "/docs/chrome-extensions" }
+      ]
     },
     {
-      "icon": "💼",
-      "title": "プロジェクトサブリーダー",
-      "subtitle": "68名規模組織での安全活動リーダー兼務",
-      "description": "Mobile Cloud AI技術開発とチームマネジメントの両立。新入生教育にも注力",
-      "color": "bg-blue-500",
-      "details": {
-        "organizationSize": "68名",
-        "responsibilities": [
-          "プロジェクト全体の進行管理",
-          "安全活動の基準策定・運用",
-          "新入生教育・指導",
-          "国際大会での発表・プレゼンテーション"
-        ],
-        "period": "3年間継続中",
-        "achievements": [
-          "安全事故ゼロの維持",
-          "新入生定着率の向上",
-          "RCJ2025上位リーグ3位達成"
-        ]
-      }
-    },
-    {
-      "icon": "📊",
-      "title": "技術評価・認定",
-      "subtitle": "paiza Aランク・EMaT偏差値60超",
-      "description": "実践的なプログラミング力と数学的理解力の客観的評価",
-      "color": "bg-green-500",
-      "details": {
-        "paiza": {
-          "rank": "Aランク",
-          "percentile": "上位15%相当",
-          "skills": "アルゴリズム・データ構造・実装力"
-        },
-        "emat": {
-          "score": "偏差値60超（全分野）",
-          "subjects": ["線形代数", "微積分", "確率統計", "離散数学"],
-          "achievement": "情報数学の幅広い分野で高水準の理解"
-        },
-        "additionalCertifications": [
-          "実用数学技能検定準1級",
-          "第二種電気工事士",
-          "情報技術検定1級",
-          "危険物取扱者乙種四類"
-        ]
-      }
+      "title": "謎解きと体験型のイベント",
+      "body": "演劇と謎解きを組み合わせた公演の制作に加わった。ふだん関わらない分野の人と一緒に作ることを楽しんでいる。",
+      "links": [
+        { "label": "7号館からの脱出", "url": "/docs/escape-from-building-7" }
+      ]
     }
-  ],
-  "organizationExperience": {
-    "teamSize": "68名",
-    "role": "サブリーダー"
-  },
-  "skillAreas": [
-    "Web開発（React/TypeScript/FastAPI）",
-    "IoTシステム（Raspberry Pi/ESP/MQTT）",
-    "AI・機械学習",
-    "音響信号処理",
-    "教育技術"
-  ],
-  "technicalSettings": {
-    "defaultLicense": "https://opensource.org/licenses/MIT",
-    "applicationCategory": "DeveloperApplication",
-    "supportedPlatforms": ["Windows", "macOS", "Linux", "Web"],
-    "defaultLanguage": "ja-JP",
-    "currency": "JPY",
-    "availability": "https://schema.org/InStock",
-    "eventStatus": "https://schema.org/EventCompleted",
-    "countryCode": "JP",
-    "contactType": "professional",
-    "offerPrice": "0"
-  },
-  "mediaSettings": {
-    "profileImagePath": "/images/profile.jpg"
-  },
-  "navigationLabels": {
-    "home": "ホーム",
-    "works": "作品集"
-  }
+  ]
 }

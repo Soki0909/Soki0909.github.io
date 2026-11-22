@@ -1,0 +1,431 @@
+{
+  "domains": [
+    {
+      "id": "team",
+      "label": "チーム開発",
+      "description": "ハッカソンなどでのチーム開発。作品ごとに、本人の担当とほかのメンバーの担当を分けて記載している。"
+    },
+    {
+      "id": "solo",
+      "label": "個人開発",
+      "description": "日常の不便から作ったツール、授業で作ったアプリ、イベント用のシステムなど。"
+    },
+    {
+      "id": "org",
+      "label": "運営・企画",
+      "description": "ハッカソンや学内イベントの企画・運営、学生スタッフとしての活動、ロボット開発プロジェクトでの役割。"
+    },
+    {
+      "id": "edu",
+      "label": "教育・学習支援",
+      "description": "教職課程と教育実習、入学前後の学習支援、授業のSA/TA、子ども向けの教室。"
+    },
+    {
+      "id": "study",
+      "label": "学業・学び",
+      "description": "数学の履修、他学科の科目の履修、研究室体験、これまでの学習の記録。"
+    },
+    {
+      "id": "creative",
+      "label": "数学・創作",
+      "description": "数学の動画や記事、プログラムで作った音楽、音響の課題。"
+    }
+  ],
+  "items": [
+    {
+      "id": "recooplay",
+      "title": "Re:Cooplay",
+      "period": "2026年10月〜11月",
+      "sortDate": "2026-11",
+      "domain": "team",
+      "summary": "1人用のPCゲームを改造せずに、1人のキャラクターの操作を複数人がスマートフォンから分担できるようにする協力プレイシステム。",
+      "role": "発案、システム設計、スマートフォン向け画面の実装、レビューとマージ、README・仕様書の執筆",
+      "awards": [
+        "JPHACKS 2026 審査委員特別賞",
+        "Innovator認定",
+        "合同会社DMM.com賞",
+        "Hack Day Audience Award"
+      ],
+      "tags": ["Rust", "Tauri", "WebRTC", "WebSocket", "Windows API"],
+      "featured": true,
+      "hasDetail": true
+    },
+    {
+      "id": "hokuriku-it-conference",
+      "title": "北陸ITカンファレンス2027の準備",
+      "period": "2026年8月〜（開催は2027年9月の予定）",
+      "sortDate": "2026-11",
+      "domain": "org",
+      "summary": "KIT Developers Hubが2027年9月13〜14日に金沢工業大学で開催を予定している技術カンファレンス。当日運営チームの一員として準備を進めている。",
+      "role": "当日運営のWBS作成、備品リストの作成、受付方式の提案、タイムテーブルの共同作成",
+      "status": "開催前・準備中",
+      "tags": ["イベント準備", "WBS", "ADR"],
+      "hasDetail": true
+    },
+    {
+      "id": "shugaku-kiso-b",
+      "title": "修学基礎BのSA/TA",
+      "period": "2026年度後学期",
+      "sortDate": "2026-10",
+      "domain": "edu",
+      "summary": "1年生の授業「修学基礎B」で、研究室調査の支援と、調査結果の発表への講評を担当している。2026年10月には先輩として体験談を話した。",
+      "role": "研究室調査の支援、発表への講評、先輩体験談",
+      "status": "継続中",
+      "tags": ["SA/TA", "初年次教育"],
+      "hasDetail": true
+    },
+    {
+      "id": "escape-from-building-7",
+      "title": "「7号館からの脱出」の制作",
+      "period": "2026年7月〜10月",
+      "sortDate": "2026-10",
+      "domain": "org",
+      "summary": "工大祭2026で上演した、演劇と謎解きを組み合わせた参加型の公演。3日間で全9公演を行い、来場者は1,142名だった。",
+      "role": "制作チームリーダー。謎制作、広報、予約と受付、会場の安全対応、劇中システム「横川AI」の開発",
+      "tags": ["イベント制作", "謎解き", "演劇"],
+      "featured": true,
+      "hasDetail": true
+    },
+    {
+      "id": "yokogawa-ai",
+      "title": "横川AI（劇中システム）",
+      "period": "2026年9月〜10月",
+      "sortDate": "2026-10",
+      "domain": "solo",
+      "summary": "「7号館からの脱出」に登場するAIキャラクターを、音声・字幕・表情・画面の演出で動かす上演システム。オペレーターが1つの操作で次の演出へ進められる。",
+      "role": "システムのプログラムをすべて実装。演出の要望は演出家から受け、本番の操作は別の担当者が行った",
+      "tags": ["Node.js", "Express", "WebSocket", "Web Audio", "AivisSpeech"],
+      "featured": true,
+      "hasDetail": true
+    },
+    {
+      "id": "shortcut-manager",
+      "title": "Shortcut Manager",
+      "period": "2026年9月〜11月",
+      "sortDate": "2026-09",
+      "domain": "solo",
+      "summary": "Windowsのショートカットキーに、アプリ、Webサイト、Chromeのタブグループなどを割り当てて管理するツール。常駐しない設計にした。",
+      "role": "設計・実装（個人開発）",
+      "tags": ["C#", ".NET", "WPF", "Chrome拡張"],
+      "hasDetail": true
+    },
+    {
+      "id": "omoi",
+      "title": "omoi",
+      "period": "2026年8月〜9月",
+      "sortDate": "2026-09",
+      "domain": "team",
+      "summary": "複数の思い出の写真と文章から人物や風景などの要素を取り出し、立体的なレイヤーアートに組み立てるWebアプリ。",
+      "role": "PM、backend/ai（画像処理の流れ）の実装、最終発表の登壇",
+      "awards": ["Tornado 2026 NTTレゾナントテクノロジー賞"],
+      "tags": ["Python", "Gemini API", "EfficientSAM", "ONNX Runtime"],
+      "featured": true,
+      "hasDetail": true
+    },
+    {
+      "id": "screact",
+      "title": "Screact",
+      "period": "2026年8月〜",
+      "sortDate": "2026-08",
+      "domain": "team",
+      "summary": "スマートフォンのカメラで手指の動きを認識し、一般的なモニターやプロジェクターの画面を指で操作できるようにするシステム。",
+      "role": "Androidアプリの手指・骨格検知まわりの実装、実機での検証、PRのレビューとマージ",
+      "awards": [
+        "THE HACK 2026 大賞",
+        "技育博2026 Vol.2 CARTA HOLDINGS賞",
+        "技育展2026 決勝進出"
+      ],
+      "status": "継続開発中",
+      "tags": ["Android", "Kotlin", "MediaPipe", "ArUco", "Flutter"],
+      "featured": true,
+      "hasDetail": true
+    },
+    {
+      "id": "hackit-2026",
+      "title": "Hackit 2026の企画・運営",
+      "period": "2025年12月頃〜2026年8月",
+      "sortDate": "2026-08",
+      "domain": "org",
+      "summary": "KIT Developers Hubが主催し、2026年8月1〜3日に開いた学内ハッカソン。登録120名・26チームが参加した。",
+      "role": "運営の中核メンバー（正式な役職なし）。協賛の依頼とスポンサー連絡、審査基準の設計、当日の運営メンター",
+      "tags": ["ハッカソン運営", "スポンサー対応", "審査設計"],
+      "featured": true,
+      "hasDetail": true
+    },
+    {
+      "id": "teacher-education",
+      "title": "教職課程と教育実習",
+      "period": "2023年度後期〜",
+      "sortDate": "2026-05",
+      "domain": "edu",
+      "summary": "数学・情報・工業の教員免許（4種類）の取得に向けて教職課程を履修している。2026年5月には母校で教育実習を行い、数学Ⅰを担当した。",
+      "role": "教育実習で通常授業16回と研究授業1回を担当。教材・スライド・授業案を作成",
+      "status": "免許は取得予定",
+      "tags": ["教職課程", "教育実習", "数学Ⅰ"],
+      "hasDetail": true
+    },
+    {
+      "id": "admission-support",
+      "title": "入学前教育・数学の学習支援",
+      "period": "2023年度〜",
+      "sortDate": "2026-04",
+      "domain": "edu",
+      "summary": "入学予定者との座談会、入学前課題の解説動画、新入生への数学の解説、数学の質問窓口と、入学の前後で学びを支える活動を続けている。",
+      "role": "座談会での質問対応、解説動画の収録、大人数への解説、週1回の質問窓口",
+      "status": "継続中",
+      "tags": ["学習支援", "数学", "初年次教育"],
+      "hasDetail": true
+    },
+    {
+      "id": "chrome-extensions",
+      "title": "Chrome拡張機能（6種類）",
+      "period": "2025年〜2026年",
+      "sortDate": "2026-04",
+      "domain": "solo",
+      "summary": "大学の学生ポータルを使いやすくする拡張機能と、タブ操作やフォーカス解除などをキーボードで行うための拡張機能。",
+      "role": "企画・実装（個人開発）",
+      "tags": ["JavaScript", "Chrome拡張", "Manifest V3"],
+      "hasDetail": true
+    },
+    {
+      "id": "encounter",
+      "title": "EnCounter",
+      "period": "2026年2月",
+      "sortDate": "2026-02",
+      "domain": "team",
+      "summary": "BLEで近くにいるユーザーを見つけ、気分と興味のタグが合ったときだけ知らせる、すれちがいマッチングのAndroidアプリ。",
+      "role": "アーキテクチャ設計、BLE通信、Firebase連携、マッチング処理、仕様書の執筆",
+      "awards": ["スマプロハッカソン2026 最優秀賞"],
+      "tags": ["Android", "Kotlin", "Jetpack Compose", "BLE", "Firebase"],
+      "featured": true,
+      "hasDetail": true
+    },
+    {
+      "id": "4d-at-home-android",
+      "title": "4D@HOME Android",
+      "period": "2026年1月〜2月",
+      "sortDate": "2026-02",
+      "domain": "team",
+      "summary": "4DX@HOMEを、Androidアプリで動くように作り直したもの。スマートフォンからBLEで効果装置を直接動かし、Raspberry Piとサーバーを使わない構成にした。",
+      "role": "Android版への移行、BLE通信、ESP32ファームウェアの実装",
+      "tags": ["Android", "Kotlin", "BLE", "ESP32"],
+      "hasDetail": true
+    },
+    {
+      "id": "sum-equals-concat",
+      "title": "連続する整数の和と「端の数の連結」",
+      "period": "2026年1月",
+      "sortDate": "2026-01",
+      "domain": "creative",
+      "summary": "「33から88までの和が3388になる」ような組を探すプログラムを作り、条件を数学的に一般化してMathlogに記事を書いた。",
+      "role": "探索プログラムと記事（個人）",
+      "tags": ["数学", "整数", "Python", "Mathlog"],
+      "hasDetail": true
+    },
+    {
+      "id": "pdf-to-markdown",
+      "title": "pdf_to_markdown",
+      "period": "2026年1月",
+      "sortDate": "2026-01",
+      "domain": "solo",
+      "summary": "PDFファイルをMarkdown形式に変換するコマンドラインツール。",
+      "role": "実装（個人開発）",
+      "tags": ["Python", "CLI"],
+      "hasDetail": false,
+      "link": "https://github.com/Soki0909/pdf_to_markdown"
+    },
+    {
+      "id": "manim-videos",
+      "title": "Manimによる数学・アルゴリズムの動画",
+      "period": "2025年8月〜2026年1月",
+      "sortDate": "2026-01",
+      "domain": "creative",
+      "summary": "PythonのライブラリManimで、軌跡、ソート、定積分、三平方の定理を説明する動画を作った。軌跡の動画は模擬授業で使った。",
+      "role": "制作（個人）",
+      "tags": ["Manim", "Python", "数学教材"],
+      "hasDetail": false,
+      "link": "/#gallery"
+    },
+    {
+      "id": "4dx-home",
+      "title": "4DX@HOME",
+      "period": "2025年10月〜11月",
+      "sortDate": "2025-11",
+      "domain": "team",
+      "summary": "動画をAIで解析し、映像に合わせて振動・光・風・水などの効果を出す家庭用の4D体験システム。2026年2月にはインタラクション2026で共著の発表を行った。",
+      "role": "要件定義と設計、バックエンドとRaspberry Pi側のプログラム、Webとデバイスをつなぐ通信処理",
+      "awards": [
+        "JPHACKS 2025 審査委員特別賞",
+        "Innovator認定",
+        "企業賞3社",
+        "Best Hackday Award"
+      ],
+      "tags": ["FastAPI", "Cloud Run", "WebSocket", "Raspberry Pi", "MQTT"],
+      "featured": true,
+      "hasDetail": true
+    },
+    {
+      "id": "ticket-system",
+      "title": "整理番号の発行・管理システム",
+      "period": "2025年10月",
+      "sortDate": "2025-10",
+      "domain": "solo",
+      "summary": "QRコードで整理番号を発行し、リアルタイムで管理するWebアプリ。2025年の工大祭の屋台で、3日間使った。",
+      "role": "実装（個人開発）",
+      "tags": ["JavaScript", "Webアプリ", "QRコード"],
+      "hasDetail": true
+    },
+    {
+      "id": "portfolio",
+      "title": "このポートフォリオサイト",
+      "period": "2025年9月〜",
+      "sortDate": "2025-09",
+      "domain": "solo",
+      "summary": "活動と作品をまとめた個人サイト。2026年11月に、情報の構成から作り直した。",
+      "role": "設計・実装（個人開発）",
+      "tags": ["React", "TypeScript", "Tailwind CSS", "Vite"],
+      "hasDetail": true
+    },
+    {
+      "id": "sleep-buster",
+      "title": "Sleep Buster",
+      "period": "2025年8月",
+      "sortDate": "2025-08",
+      "domain": "team",
+      "summary": "アラームで起きられない人を、友人がスマートフォンの映像で様子を確かめながらロボットを動かして起こすアプリ。",
+      "role": "SkyWay WebRTCによる映像確認機能の実装、README・システム仕様書の執筆",
+      "awards": ["Hackit 2025 最優秀賞"],
+      "tags": ["Android", "Kotlin", "WebRTC", "Firebase", "LEGO EV3"],
+      "hasDetail": true
+    },
+    {
+      "id": "piano-app",
+      "title": "3D電子ピアノ（PianoApp）",
+      "period": "2025年度前期",
+      "sortDate": "2025-07",
+      "domain": "solo",
+      "summary": "授業「コンピュータグラフィックス」で作った、3D空間の鍵盤をクリックして演奏できる電子ピアノ。音は録音を使わず、プログラムで合成した。",
+      "role": "設計・実装（授業制作）",
+      "tags": ["C", "OpenGL", "Blender", "音響合成"],
+      "hasDetail": true
+    },
+    {
+      "id": "kyoin-assist",
+      "title": "KyoinAssist",
+      "period": "2025年度前期",
+      "sortDate": "2025-07",
+      "domain": "solo",
+      "summary": "授業「情報工学専門実験・演習B」で作った、教員の出欠管理と生徒情報の管理を支えるAndroidアプリ。",
+      "role": "実装（授業制作）",
+      "tags": ["Android", "Java"],
+      "hasDetail": false,
+      "link": "https://github.com/Soki0909/KyoinAssist"
+    },
+    {
+      "id": "sakamoto-lab",
+      "title": "研究室体験（坂本研究室）",
+      "period": "2025年5月〜",
+      "sortDate": "2025-05",
+      "domain": "study",
+      "summary": "情報工学科の坂本研究室の週1回の勉強会に参加し、『コンピュータシステムの理論と実装』（nand2tetris）に取り組んだ。",
+      "role": "勉強会への参加、nand2tetrisの実装",
+      "tags": ["nand2tetris", "勉強会"],
+      "hasDetail": true
+    },
+    {
+      "id": "robocup-home",
+      "title": "夢考房 RoboCup@Homeプロジェクト",
+      "period": "2023年4月〜2025年10月",
+      "sortDate": "2025-05",
+      "domain": "org",
+      "summary": "生活を支えるロボットを開発する、約70名規模の学生プロジェクト。新入生教育と会計を経て、サブリーダーと安全活動リーダーを務めた。",
+      "role": "新入生教育・会計、サブリーダー、安全活動リーダー、Open Challengeのスマートフォンアプリ開発",
+      "awards": [
+        "RoboCup Japan Open 2025 @Home OPL 総合3位",
+        "Open Challenge 2位"
+      ],
+      "tags": ["ロボット", "組織運営", "安全管理"],
+      "featured": true,
+      "hasDetail": true
+    },
+    {
+      "id": "matlab-edm",
+      "title": "MATLABによるEDMの制作",
+      "period": "2025年1月",
+      "sortDate": "2025-01",
+      "domain": "creative",
+      "summary": "授業の課題で、録音した音源を使わずに、すべての音をMATLABで合成して80小節の曲を作った。",
+      "role": "制作（授業課題）",
+      "tags": ["MATLAB", "音響信号処理", "音響合成"],
+      "hasDetail": true
+    },
+    {
+      "id": "audio-mixing",
+      "title": "音響ミックスの課題",
+      "period": "2026年",
+      "sortDate": "2026-06",
+      "domain": "creative",
+      "summary": "授業の課題で、「Long Way Home」「Devil's Words」などの曲のミックスを行った。パン、EQ、ゲイン、コンプレッサーを調整し、教員の講評をもとに低音域の扱いなどを見直した。",
+      "role": "課題制作（個人）",
+      "tags": ["ミキシング", "EQ", "音響"],
+      "hasDetail": false
+    },
+    {
+      "id": "math-study",
+      "title": "数学の履修と学び",
+      "period": "2023年〜2024年",
+      "sortDate": "2024-08",
+      "domain": "study",
+      "summary": "2年次までに、自分が履修できる大学の数学関連科目をすべて履修した。正課外の「数理リテラシー特別講座」も、全16講座を2年次の夏までに受けた。",
+      "role": "履修（個人）",
+      "tags": ["数学", "数理リテラシー特別講座"],
+      "hasDetail": true
+    },
+    {
+      "id": "media-learning",
+      "title": "メディア情報学科のサブメジャー",
+      "period": "2024年度〜",
+      "sortDate": "2024-09",
+      "domain": "study",
+      "summary": "情報工学科の専門に加えて、メディア情報学科の科目を履修した。音楽・音響情報処理、ドローイング、メディア情報論などを学んだ。",
+      "role": "履修（個人）",
+      "tags": ["サブメジャー", "音響", "メディア"],
+      "hasDetail": true
+    },
+    {
+      "id": "teaching-practice",
+      "title": "教師としての実践力向上プログラム",
+      "period": "2023年度後期〜2024年度後期",
+      "sortDate": "2024-10",
+      "domain": "edu",
+      "summary": "教職課程の学生が主体となって教育実践を学ぶ課外プログラム。工大祭で、小学生向けの液体窒素の実験ショーとAI体験教室を担当した。",
+      "role": "1年次は液体窒素の実験ショー、2年次はAI体験教室のブース責任者",
+      "tags": ["科学教室", "AI体験", "Teachable Machine"],
+      "hasDetail": true
+    },
+    {
+      "id": "learning-records",
+      "title": "学習・試作の記録",
+      "period": "2023年〜2025年",
+      "sortDate": "2024-04",
+      "domain": "study",
+      "summary": "授業や自習で作った小さな作品と試作。パズルゲームLightsOut、CNNによる画像認識、Djangoの音声アシスタント、IoT玩具など。",
+      "role": "制作（個人）",
+      "tags": ["Python", "TensorFlow", "Django"],
+      "hasDetail": true
+    },
+    {
+      "id": "student-station",
+      "title": "学生ステーションの運営スタッフ",
+      "period": "2023年5月〜",
+      "sortDate": "2023-05",
+      "domain": "org",
+      "summary": "学内の学生支援の拠点で、窓口や案内の仕事をしながら、学生向けの企画を4つ、中心になって進めてきた。",
+      "role": "落とし物市、学外散歩、BGM募集、「工大生あるある」動画コンテストの主担当",
+      "status": "継続中",
+      "tags": ["学生スタッフ", "イベント企画", "広報物の制作"],
+      "featured": true,
+      "hasDetail": true
+    }
+  ]
+}

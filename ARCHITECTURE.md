@@ -1,210 +1,69 @@
-# ポートフォリオサイト アーキテクチャ設計書
+# ポートフォリオサイト アーキテクチャ
 
-**📅 最終更新**: 2026年1月2日（リニューアル完了）  
-**🎯 対象**: このサイトを開発・保守するAI・開発者
+最終更新: 2026年11月22日（情報設計から全面更新）
 
----
+## 1. 構成
 
-## 🎨 リニューアル概要（2026年1月）
-
-### 目的
-
-複雑すぎる9ページ構成を簡略化し、**Notionライクな2ページ構成**へ統合
-
-### 達成事項
-
-- ✅ Hub Page（タイムライン形式の経歴一覧）
-- ✅ Document Page（個別プロジェクト詳細）
-- ✅ 数学記号背景装飾（math-scatter.svg）
-- ✅ 波形セクション区切り（WaveDivider）
-- ✅ 詳細ページの画像・動画・リンク対応
-- ✅ 旧ページのアーカイブ保存（`/_old`ルート）
-
----
-
-## 🚨 必須事項 - 開発前に必読
-
-### コミット前必須チェック（絶対厳守）
-
-```bash
-npm run format  # Prettier: コード整形
-npm run lint    # ESLint: 166個のルール適用
-npm run build   # TypeScript: 型チェック・ビルド確認
-```
-
-**❌ これらを実行せずにコミットすることは絶対に禁止**
-
-### Git Commit規約（Conventional Commits）
-
-```bash
-feat: 新機能追加・機能拡張
-fix: バグ修正・問題解決
-refactor: リファクタリング・構造改善
-docs: ドキュメント更新・README修正
-style: スタイル・CSS・UI調整
-chore: 設定・依存関係・ビルド修正
-```
-
----
-
-## 🏗️ アーキテクチャ構造
-
-### Clean Architecture（5層構造）
+| ルート      | ページ               | 内容                                                                     |
+| ----------- | -------------------- | ------------------------------------------------------------------------ |
+| `/`         | `pages/Hub.tsx`      | 人物紹介、活動の領域、主な作品、受賞・発表、作品・活動の一覧、執筆、動画 |
+| `/profile`  | `pages/Profile.tsx`  | 学歴、学業の数値、教員免許（取得予定）、資格、技術、考え方               |
+| `/docs/:id` | `pages/Document.tsx` | 作品・活動の詳細（本人の担当とほかのメンバーの担当を分けて表示）         |
+| その他      | `pages/NotFound.tsx` | 404。旧URL（`/works`、`/_old/*` など）は `App.tsx` でリダイレクト        |
 
 ```
 src/
-├── pages/               # プレゼンテーション層
-│   ├── Hub.tsx          # メインページ（タイムライン）
-│   ├── Document.tsx     # 詳細ページ
-│   └── archive/         # 旧ページ（Home, About, Works等）
-│
-├── components/          # UIコンポーネント層
-│   ├── TimelineView.tsx # タイムライン全体
-│   ├── SignalNode.tsx   # 日付ノード
-│   ├── WaveCard.tsx     # コンテンツカード
-│   ├── WaveDivider.tsx  # 波形セクション区切り
-│   └── SEO.tsx          # SEO・メタタグ
-│
-├── hooks/               # ビジネスロジック層
-│   ├── useTimeline.ts   # タイムラインデータ・フィルタ
-│   ├── useWritings.ts   # 執筆記事データ
-│   └── useDetail.ts     # 詳細データ動的読み込み
-│
-├── data/                # データ層
-│   ├── timeline.json    # タイムラインインデックス
-│   ├── writings.json    # 執筆記事一覧
-│   ├── profile.json     # プロフィール情報
-│   └── details/         # 各項目の詳細データ
-│       ├── piano-app.json
-│       ├── sleep-buster.json
-│       └── matlab-edm.json
-│
-├── types/               # 型定義層
-│   └── dataModels.ts    # 全型定義集約
-│
-└── utils/               # ユーティリティ層
-    ├── analytics.ts     # GA4統合
-    └── structuredData.ts # 構造化データ
+├── App.tsx                 # ルーティング、旧URLのリダイレクト、共通ヘッダー・フッター
+├── pages/                  # Hub / Profile / Document / NotFound
+├── components/             # EntryCard, EntryExplorer, AwardList, SEO, SiteHeader など
+├── hooks/                  # useEntries（一覧・受賞）, useDetail（詳細の遅延読み込み）など
+├── data/
+│   ├── entries.json        # 作品・活動の一覧（分野の定義を含む）
+│   ├── awards.json         # 受賞・発表・選出
+│   ├── profile.json        # プロフィール、学業、資格、技術
+│   ├── gallery.json        # Manim動画
+│   ├── writings.json       # 執筆記事
+│   └── details/{id}.json   # 詳細ページ（entries.json の id と同名）
+├── types/dataModels.ts     # すべてのデータ型
+└── utils/                  # analytics, domainStyle, site
 ```
 
-### 依存方向（厳守）
+## 2. データの書き方
 
-```
-pages → components → hooks → utils → data/types
-```
+### entries.json（一覧）
 
-- ⬇️ **下向き依存のみ許可**
-- ❌ **逆向き依存禁止**
+`EntrySummary` 型。主なキー:
 
----
+- `domain`: `team` / `solo` / `org` / `edu` / `study` / `creative`
+- `period`（表示用）と `sortDate`（YYYY-MM、並べ替え用）
+- `role`: 本人の担当を1行で。チームの成果を本人の成果として書かない
+- `awards`、`status`（継続中・開催予定など）、`featured`（トップの主な作品）
+- `hasDetail: true` なら `details/{id}.json` を用意する。`false` のときは `link` を指定できる
 
-## 📊 データ構造
+### details/{id}.json（詳細）
 
-### タイムラインデータ（timeline.json）
+`DetailData` 型。`facts`、`overview`、`outcomes`、`myRole`、`othersRole`、`sections`、`tech`、`notes`、`images`（`alt` 必須）、`videos`、`youtube`、`links`、`related` を使う。
 
-```typescript
-interface TimelineItem {
-  id: string; // "piano-app"
-  date: string; // "2025-01"（ソート用）
-  category: HubCategory; // "project" | "activity" | "writing"
-  title: string;
-  summary: string;
-  tags: string[];
-  externalLink?: string;
-}
-```
+- `myRole` と `othersRole` を分け、本人が直接実装・担当した範囲だけを `myRole` に書く
+- 設定値、概数、本人の記憶による数値、時点のある数値は `notes` に条件を書く
+- 開催前のイベントや未確定の結果を実績として書かない
 
-### 詳細データ（details/\*.json）
+## 3. 掲載しない情報
 
-```typescript
-interface DetailData {
-  id: string;
-  category: HubCategory;
-  title: string;
-  date: string;
-  summary: string;
-  tags: string[];
-  content?: DetailContent; // overview, highlights, technologies, challenges, learned
-  media?: DetailMedia; // images, videos, audios, youtube
-  links?: DetailLinks; // github, demo, article, external
-}
-```
+卒業研究、Swiping Master、水引デザイン支援アプリの構想、Data Dreamersからの依頼、今後の挑戦予定（数学検定1級など）は掲載しない。第三者の個人情報や内部資料の原文も転記しない。
 
----
-
-## 🎨 ビジュアル・アセット
-
-### SVGアセット
-
-| ファイル            | 用途                            |
-| ------------------- | ------------------------------- |
-| `math-scatter.svg`  | 数学記号背景（∫, ∑, π, ∞ など） |
-| `damped-wave.svg`   | 減衰正弦波セクション区切り      |
-| `timeline-axis.svg` | タイムライン軸線（未使用）      |
-
-### アイコン
-
-| ファイル   | 用途                         |
-| ---------- | ---------------------------- |
-| `logo.png` | 眼鏡アイコン（ヘッダー左上） |
-
----
-
-## 🛠️ 技術スタック
-
-| 技術         | バージョン | 用途             |
-| ------------ | ---------- | ---------------- |
-| React        | 19.1.1     | UIフレームワーク |
-| TypeScript   | 5.8.3      | 型安全性         |
-| Vite         | 7.1.3      | ビルドツール     |
-| Tailwind CSS | 4.1.12     | スタイリング     |
-| React Router | 7.8.2      | ルーティング     |
-
----
-
-## 📊 パフォーマンス
-
-| Core Web Vitals | 目標    | 達成値 |
-| --------------- | ------- | ------ |
-| LCP             | < 2.5s  | ~1.8s  |
-| FID             | < 100ms | ~45ms  |
-| CLS             | < 0.1   | ~0.05  |
-
----
-
-## 🚀 デプロイフロー
-
-```
-git push → GitHub Actions → lint/build → GitHub Pages
-```
-
-**Live URL**: [https://soki0909.github.io](https://soki0909.github.io)
-
----
-
-## 📁 旧ページアーカイブ
-
-リニューアル前のページは `src/pages/archive/` に保存され、`/_old/*` ルートでアクセス可能：
-
-- `/_old/home` - 旧ホームページ
-- `/_old/about` - 旧アバウトページ
-- `/_old/works` - 旧作品ページ
-- `/_old/experience` - 旧経験ページ
-
----
-
-## 🔧 緊急時対応
+## 4. 品質確認
 
 ```bash
-# 開発環境リセット
-rm -rf node_modules package-lock.json
-npm install
-npm run dev
-
-# 直前のコミットに戻す
-git reset --hard HEAD~1
+npm run format
+npm run lint
+npm run build
 ```
 
----
+`main` への push で GitHub Actions が lint・format チェック・build を行い、GitHub Pages に公開する。
 
-**💡 重要**: このアーキテクチャ設計書は、今後の開発・保守を担当するAI・開発者向けの技術仕様書です。新機能追加・改修時は必ずこの指針に従い、品質・保守性・パフォーマンスを維持しながら開発を進めてください。
+## 5. 表示とアクセシビリティ
+
+- 1列を基本にし、スマートフォン（幅390px）で横スクロールが出ないことを確認する
+- 本文へ移動するリンク、フォーカスの表示、`prefers-reduced-motion` への対応を保つ
+- 画像は `loading="lazy"`。大きな写真は縮小版（WebP）を参照する

@@ -1,0 +1,19 @@
+{
+  "id": "ticket-system",
+  "facts": [
+    { "label": "時期", "value": "2025年10月" },
+    {
+      "label": "使われた場",
+      "value": "2025年の工大祭の屋台「Happy Chicken」（3日間）"
+    },
+    { "label": "形態", "value": "個人開発" }
+  ],
+  "overview": "工大祭の屋台で、整理番号を発行し、リアルタイムで管理するためのWebアプリ。整理番号はQRコードで扱う。2025年の工大祭で、3日間実際に使った。",
+  "tech": [{ "label": "Webアプリ", "items": ["JavaScript", "QRコード"] }],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Soki0909/happy-chicken-ticket-system"
+    }
+  ]
+}

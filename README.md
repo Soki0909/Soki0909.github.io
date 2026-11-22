@@ -49,14 +49,15 @@
 
 ```
 src/
-├── pages/               # Hub.tsx, Document.tsx（メインページ）
-│   └── archive/         # 旧ページ（/_old でアクセス可）
-├── components/          # TimelineView, WaveCard, SignalNode, WaveDivider
-├── hooks/               # useTimeline, useWritings, useDetail
+├── pages/               # Hub, Profile, Document, NotFound
+├── components/          # EntryCard, EntryExplorer, AwardList, SEO, SiteHeader ほか
+├── hooks/               # useEntries, useDetail, useWritings, useGallery
 ├── data/
-│   ├── timeline.json    # タイムラインインデックス
+│   ├── entries.json     # 作品・活動の一覧（分野の定義を含む）
+│   ├── awards.json      # 受賞・発表・選出
+│   ├── profile.json     # プロフィール・学業・資格・技術
 │   ├── writings.json    # 執筆記事一覧
-│   └── details/         # 各項目の詳細データ（画像・動画・リンク）
+│   └── details/         # 各項目の詳細データ（担当の分担・画像・リンク）
 ├── types/               # 型定義層（dataModels.ts）
 └── utils/               # ユーティリティ・ヘルパー
 

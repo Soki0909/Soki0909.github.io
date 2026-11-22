@@ -1,0 +1,64 @@
+{
+  "id": "omoi",
+  "facts": [
+    {
+      "label": "時期",
+      "value": "2026年8月17〜18日のキックオフから、9月5日の最終発表まで"
+    },
+    {
+      "label": "場",
+      "value": "Tornado 2026 大阪会場（企業のメンターがつく約3週間の開発イベント）"
+    },
+    { "label": "チーム", "value": "Team G" },
+    { "label": "立場", "value": "PM" }
+  ],
+  "overview": "複数の思い出の写真と、思い出についての文章から、人物、風景、物などの要素を取り出し、奥行きのある多層のレイヤーアートに組み立てるWebアプリ。画面で見たり編集したりするだけでなく、実物として飾れる作品を作ることを目指した。",
+  "outcomes": ["NTTレゾナントテクノロジー賞"],
+  "myRole": [
+    "PMとして、スケジュールを立て、ミーティングを進め、進捗を確かめて次の作業を決めた",
+    "リポジトリの backend/ai ディレクトリにある実装をすべて担当した",
+    "最終発表で登壇し、プレゼンを行った"
+  ],
+  "othersRole": [
+    "backend/ai 以外の実装（画面、バックエンドのAPIなど）は、ほかのメンバーが担当した",
+    "発表の準備と資料作りは、チーム全員で行った"
+  ],
+  "sections": [
+    {
+      "heading": "backend/ai の処理の流れ",
+      "items": [
+        "Geminiで写真群の内容を読み取り、取り出す要素の候補と範囲を構造化された形で得る",
+        "EfficientSAM-Ti（ONNX Runtime、CPU）で、要素ごとにマスクを作る",
+        "マスクの品質を測り、足りなければ補正する",
+        "マスクから背景が透明なレイヤー画像を作る",
+        "レイヤーの位置や奥行きをまとめ、作品のデータとして組み立てる"
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "label": "backend/ai（本人担当）",
+      "items": [
+        "Python",
+        "Gemini API（構造化出力）",
+        "EfficientSAM-Ti",
+        "ONNX Runtime",
+        "Pillow",
+        "NumPy",
+        "Pydantic"
+      ]
+    },
+    {
+      "label": "作品全体",
+      "items": ["React", "TypeScript", "FastAPI", "Firebase", "Google Cloud"]
+    }
+  ],
+  "notes": ["受賞はチームとしての成果。"],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/Ruaku1352/omoi" },
+    {
+      "label": "backend/ai のコード",
+      "url": "https://github.com/Ruaku1352/omoi/tree/main/backend/ai"
+    }
+  ]
+}

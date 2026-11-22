@@ -1,50 +1,46 @@
 {
   "id": "sleep-buster",
-  "category": "project",
-  "title": "Sleep Buster - ハッカソン最優秀賞作品",
-  "date": "2025-08",
-  "summary": "Hackit 2025で最優秀賞（賞金5万円）を受賞。48時間でWebRTC映像通信とロボット制御を統合したアラームアプリを開発。",
-  "tags": ["Android", "Kotlin", "WebRTC", "Firebase", "LEGO EV3"],
-  "content": {
-    "overview": "Sleep Busterは、Hackit 2025で最優秀賞（賞金5万円）を受賞した革新的なアラームアプリです。「みんなの朝を『つなぐ』アプリ」をコンセプトに、友人同士で起床を支援し合う新しい体験を提供。設定時間に起きられない人を、友達が遠隔操作でロボット「バスタ君」を動かして物理的に起こすという、ユニークで確実な起床システムです。",
-    "developmentType": "team",
-    "teamSize": "5名（3年生3名、1年生2名）",
-    "myRole": "WebRTC映像通信システムの設計・実装を担当。SkyWay SDKを用いたP2P映像配信機能やルーム機能を、1年生とペアプログラミングで開発しました。また、Android初心者のチームメンバーを技術面でサポートしました。",
-    "highlights": [
-      "Hackit 2025 最優秀賞（賞金5万円）",
-      "3日間（48時間）の集中開発",
-      "5名チーム（3年生3名、1年生2名）のリーダー",
-      "WebRTC P2P映像通信システムの設計・実装",
-      "LEGO MINDSTORMS EV3ロボットとの連携"
-    ],
-    "technologies": {
-      "mobile": ["Android", "Kotlin", "Jetpack Compose", "Material Design 3"],
-      "communication": ["WebRTC", "SkyWay SDK", "Firebase Firestore"],
-      "hardware": ["LEGO MINDSTORMS EV3", "Bluetooth"]
+  "facts": [
+    { "label": "時期", "value": "2025年8月" },
+    { "label": "場", "value": "Hackit 2025（金沢工業大学の学内ハッカソン）" },
+    { "label": "チーム", "value": "WILD C@RD（5名）" }
+  ],
+  "overview": "目覚ましだけでは起きられない人を、友人が協力して起こすアプリ。AndroidのアラームアプリとLEGO EV3で作ったロボット「バスタ君」を連動させる。起きたかどうかを友人と共有し、離れた場所にいる友人が映像で様子を確かめながらロボットを動かして、寝ている人を起こす。",
+  "outcomes": ["Hackit 2025 最優秀賞（8チーム中）"],
+  "myRole": [
+    "SkyWay WebRTCを使った、映像で様子を確かめる機能の実装",
+    "READMEとシステム仕様書（全15章）の執筆"
+  ],
+  "othersRole": [
+    "映像の機能は、1年生のメンバーとペアプログラミングで作った",
+    "そのほかの部分は、ほかのメンバーが分担して作った"
+  ],
+  "tech": [
+    { "label": "アプリ", "items": ["Android", "Kotlin", "Jetpack Compose"] },
+    { "label": "通信", "items": ["SkyWay（WebRTC）", "Firebase", "Bluetooth"] },
+    { "label": "ロボット", "items": ["LEGO MINDSTORMS EV3", "ev3dev2"] }
+  ],
+  "notes": ["受賞はチームとしての成果。"],
+  "images": [
+    {
+      "src": "/images/projects/sleep-buster/slide_title.jpg",
+      "alt": "Sleep Busterの発表スライドの表紙"
     },
-    "challenges": [
-      "Android開発初心者チームでの3日間集中開発",
-      "WebRTC P2P映像通信とロボット制御の完全統合",
-      "Firebase Firestoreによるマルチデバイス状態同期",
-      "LEGO EV3との効率的な通信プロトコル設計"
-    ],
-    "learned": [
-      "WebRTC技術による実用的なP2P映像通信システム開発",
-      "ハードウェア・ソフトウェア連携システムの設計・実装",
-      "短期集中開発でのプロジェクトマネジメント",
-      "初心者チーム技術指導とペアプログラミング手法"
-    ]
-  },
-  "media": {
-    "images": [
-      "/images/projects/sleep-buster/slide_title.jpg",
-      "/images/projects/sleep-buster/main.jpg",
-      "/images/projects/sleep-buster/buster_mode_ui.jpg",
-      "/images/projects/sleep-buster/buster_mode.jpg"
-    ],
-    "videos": ["/media/videos/sleep-buster/demo.mp4"]
-  },
-  "links": {
-    "github": "https://github.com/Saisei2004/WILDCARD"
-  }
+    {
+      "src": "/images/projects/sleep-buster/main.jpg",
+      "alt": "アラームアプリのメイン画面"
+    },
+    {
+      "src": "/images/projects/sleep-buster/buster_mode_ui.jpg",
+      "alt": "友人が映像を見ながらロボットを操作する画面"
+    },
+    {
+      "src": "/images/projects/sleep-buster/buster_mode.jpg",
+      "alt": "ロボットを動かして起こす様子"
+    }
+  ],
+  "videos": ["/media/videos/sleep-buster/demo.mp4"],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/Saisei2004/WILDCARD" }
+  ]
 }
