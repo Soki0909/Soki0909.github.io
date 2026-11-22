@@ -20,14 +20,8 @@ const BulletList = ({ items }: { items: string[] }) => (
   </ul>
 );
 
-/** 本人の担当と、ほかのメンバー・担当者の担当を並べる */
-const RoleSplit = ({
-  detail,
-  entry,
-}: {
-  detail: DetailData;
-  entry: EntrySummary;
-}) => {
+/** 自分の担当と、ほかのメンバーの担当を並べる */
+const RoleSplit = ({ detail }: { detail: DetailData }) => {
   const mine = Array.isArray(detail.myRole) ? detail.myRole : [];
   const others = Array.isArray(detail.othersRole) ? detail.othersRole : [];
   if (mine.length === 0 && others.length === 0) return null;
@@ -35,13 +29,13 @@ const RoleSplit = ({
   return (
     <section aria-labelledby="role">
       <h2 id="role" className="mb-3 text-xl font-bold text-gray-900">
-        {isTeamWork ? '担当の範囲' : '取り組んだこと'}
+        {isTeamWork ? '担当' : '取り組んだこと'}
       </h2>
       <div className={`grid gap-4 ${isTeamWork ? 'md:grid-cols-2' : ''}`}>
         {mine.length > 0 && (
           <div className="rounded-lg border border-blue-200 bg-blue-50/60 p-4">
             <h3 className="mb-2 font-semibold text-blue-900">
-              {isTeamWork ? '本人が担当したこと' : '本人がしたこと'}
+              {isTeamWork ? '私が担当したこと' : '私がしたこと'}
             </h3>
             <BulletList items={mine} />
           </div>
@@ -49,17 +43,12 @@ const RoleSplit = ({
         {isTeamWork && (
           <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
             <h3 className="mb-2 font-semibold text-gray-900">
-              ほかのメンバー・担当者
+              ほかのメンバーが担当したこと
             </h3>
             <BulletList items={others} />
           </div>
         )}
       </div>
-      {entry.domain === 'team' && (
-        <p className="mt-2 text-sm text-gray-600">
-          チームの成果と本人の担当を分けて書いている。
-        </p>
-      )}
     </section>
   );
 };
@@ -123,7 +112,7 @@ const DetailBody = ({
         </section>
       )}
 
-      <RoleSplit detail={detail} entry={entry} />
+      <RoleSplit detail={detail} />
 
       {sections.map((section) => (
         <section key={section.heading}>
@@ -219,7 +208,7 @@ const DetailBody = ({
       {notes.length > 0 && (
         <section aria-labelledby="notes">
           <h2 id="notes" className="mb-3 text-xl font-bold text-gray-900">
-            数値と表記について
+            補足
           </h2>
           <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm">
             <BulletList items={notes} />

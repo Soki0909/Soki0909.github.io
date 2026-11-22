@@ -1,9 +1,18 @@
 {
   "id": "sleep-buster",
   "facts": [
-    { "label": "時期", "value": "2025年8月" },
-    { "label": "場", "value": "Hackit 2025（金沢工業大学の学内ハッカソン）" },
-    { "label": "チーム", "value": "WILD C@RD（5名）" }
+    {
+      "label": "時期",
+      "value": "2025年8月"
+    },
+    {
+      "label": "場",
+      "value": "Hackit 2025（金沢工業大学の学内ハッカソン）"
+    },
+    {
+      "label": "チーム",
+      "value": "WILD C@RD（5名）"
+    }
   ],
   "overview": "目覚ましだけでは起きられない人を、友人が協力して起こすアプリ。AndroidのアラームアプリとLEGO EV3で作ったロボット「バスタ君」を連動させる。起きたかどうかを友人と共有し、離れた場所にいる友人が映像で様子を確かめながらロボットを動かして、寝ている人を起こす。",
   "outcomes": ["Hackit 2025 最優秀賞（8チーム中）"],
@@ -16,11 +25,19 @@
     "そのほかの部分は、ほかのメンバーが分担して作った"
   ],
   "tech": [
-    { "label": "アプリ", "items": ["Android", "Kotlin", "Jetpack Compose"] },
-    { "label": "通信", "items": ["SkyWay（WebRTC）", "Firebase", "Bluetooth"] },
-    { "label": "ロボット", "items": ["LEGO MINDSTORMS EV3", "ev3dev2"] }
+    {
+      "label": "アプリ",
+      "items": ["Android", "Kotlin", "Jetpack Compose"]
+    },
+    {
+      "label": "通信",
+      "items": ["SkyWay（WebRTC）", "Firebase", "Bluetooth"]
+    },
+    {
+      "label": "ロボット",
+      "items": ["LEGO MINDSTORMS EV3", "ev3dev2"]
+    }
   ],
-  "notes": ["受賞はチームとしての成果。"],
   "images": [
     {
       "src": "/images/projects/sleep-buster/slide_title.jpg",
@@ -41,6 +58,9 @@
   ],
   "videos": ["/media/videos/sleep-buster/demo.mp4"],
   "links": [
-    { "label": "GitHub", "url": "https://github.com/Saisei2004/WILDCARD" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Saisei2004/WILDCARD"
+    }
   ]
 }

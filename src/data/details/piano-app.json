@@ -1,12 +1,18 @@
 {
   "id": "piano-app",
   "facts": [
-    { "label": "時期", "value": "2025年度前期" },
+    {
+      "label": "時期",
+      "value": "2025年度前期"
+    },
     {
       "label": "授業",
       "value": "コンピュータグラフィックス（情報工学科3年前期）"
     },
-    { "label": "形態", "value": "個人での授業制作" }
+    {
+      "label": "形態",
+      "value": "個人での授業制作"
+    }
   ],
   "overview": "C言語とOpenGL/GLUTで作った3D空間の電子ピアノ。ピアノと鍵盤はBlenderでモデリングした。音は録音した音源を使わず、miniaudioを使ってプログラムでリアルタイムに合成する。",
   "sections": [
@@ -25,12 +31,16 @@
     }
   ],
   "tech": [
-    { "label": "描画", "items": ["C", "OpenGL", "GLUT", "Blender"] },
-    { "label": "音", "items": ["miniaudio", "加算合成", "ADSRエンベロープ"] }
+    {
+      "label": "描画",
+      "items": ["C", "OpenGL", "GLUT", "Blender"]
+    },
+    {
+      "label": "音",
+      "items": ["miniaudio", "加算合成", "ADSRエンベロープ"]
+    }
   ],
-  "notes": [
-    "制作時の記録では、制作期間は6日間（約15時間）、Cのコードは約1,200行。"
-  ],
+  "notes": ["制作期間は6日間（約15時間）、Cのコードは約1,200行。"],
   "images": [
     {
       "src": "/images/projects/piano-app/piano_overview.png",
@@ -51,7 +61,10 @@
   ],
   "videos": ["/media/videos/piano-app/demo.mp4"],
   "links": [
-    { "label": "GitHub", "url": "https://github.com/Soki0909/PianoApp" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Soki0909/PianoApp"
+    }
   ],
   "related": ["matlab-edm", "media-learning"]
 }

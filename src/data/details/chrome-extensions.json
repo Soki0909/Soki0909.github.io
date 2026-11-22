@@ -1,9 +1,18 @@
 {
   "id": "chrome-extensions",
   "facts": [
-    { "label": "時期", "value": "2025年〜2026年" },
-    { "label": "形態", "value": "個人開発" },
-    { "label": "公開", "value": "GitHub" }
+    {
+      "label": "時期",
+      "value": "2025年〜2026年"
+    },
+    {
+      "label": "形態",
+      "value": "個人開発"
+    },
+    {
+      "label": "公開",
+      "value": "GitHub"
+    }
   ],
   "overview": "日常のブラウザ操作で感じた小さな手間から作った、6つのChrome拡張機能。マウスを使わずにキーボードだけで操作を済ませることを目指している。",
   "sections": [
@@ -31,9 +40,7 @@
       "items": ["JavaScript", "Chrome Extension API", "Manifest V3"]
     }
   ],
-  "notes": [
-    "「知人5名」は学生ポータル向けの拡張機能についての人数で、拡張機能ごとの利用者数ではない。大学の公式な提供物ではない。"
-  ],
+  "notes": ["大学の公式な提供物ではない。"],
   "links": [
     {
       "label": "subject_semester_sorter",

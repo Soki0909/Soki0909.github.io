@@ -1,9 +1,18 @@
 {
   "id": "4d-at-home-android",
   "facts": [
-    { "label": "時期", "value": "2026年1月末〜2月1日（約1週間）" },
-    { "label": "場", "value": "技育博2025 Vol.6（2026年2月1日）で展示" },
-    { "label": "チーム", "value": "WILD C@RD（4名）" }
+    {
+      "label": "時期",
+      "value": "2026年1月末〜2月1日（約1週間）"
+    },
+    {
+      "label": "場",
+      "value": "技育博2025 Vol.6（2026年2月1日）で展示"
+    },
+    {
+      "label": "チーム",
+      "value": "WILD C@RD（4名）"
+    }
   ],
   "overview": "4DX@HOMEのWeb版は、Raspberry Pi、クラウドのサーバー、インターネット接続が必要だった。Android版では、スマートフォンからBLEで効果装置のマイコン（ESP32）に直接命令を送る。これにより、Raspberry Piとサーバーを使わずに動く構成にした。",
   "outcomes": ["技育博2025 Vol.6で展示"],
@@ -34,7 +43,10 @@
       "label": "ファームウェア",
       "items": ["ESP32", "Arduino", "PlatformIO"]
     },
-    { "label": "通信", "items": ["Bluetooth Low Energy（GATT）"] }
+    {
+      "label": "通信",
+      "items": ["Bluetooth Low Energy（GATT）"]
+    }
   ],
   "notes": [
     "50msは命令を前もって送るための設定値で、映像と効果のずれを測った値ではない。"

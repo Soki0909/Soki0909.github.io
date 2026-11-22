@@ -1,9 +1,18 @@
 {
   "id": "encounter",
   "facts": [
-    { "label": "時期", "value": "2026年2月5〜6日（2日間）" },
-    { "label": "場", "value": "スマプロハッカソン2026" },
-    { "label": "チーム", "value": "2名" }
+    {
+      "label": "時期",
+      "value": "2026年2月5〜6日（2日間）"
+    },
+    {
+      "label": "場",
+      "value": "スマプロハッカソン2026"
+    },
+    {
+      "label": "チーム",
+      "value": "2名"
+    }
   ],
   "overview": "人の多い場所で、すれちがった人との偶然の出会いを作るAndroidアプリ。BLEで数メートル以内にいるユーザーを見つけ、今の気分と興味のタグが1つ以上合ったときだけ、振動で知らせる。相手のプロフィールの照会とチャットにはFirebaseを使う。",
   "outcomes": ["スマプロハッカソン2026 最優秀賞"],
@@ -33,17 +42,22 @@
       "label": "Android",
       "items": ["Kotlin", "Jetpack Compose", "Hilt", "Coroutines / Flow"]
     },
-    { "label": "通信", "items": ["Bluetooth Low Energy"] },
+    {
+      "label": "通信",
+      "items": ["Bluetooth Low Energy"]
+    },
     {
       "label": "バックエンド",
       "items": ["Firebase Authentication", "Firestore"]
     }
   ],
   "notes": [
-    "近くの人を見つける処理はBLEで行う。プロフィールの照会とチャットはインターネット経由でFirebaseを使うため、アプリ全体がオフラインで動くわけではない。",
-    "受賞はチームとしての成果。"
+    "近くの人を見つける処理はBLEで行う。プロフィールの照会とチャットはインターネット経由でFirebaseを使うため、アプリ全体がオフラインで動くわけではない。"
   ],
   "links": [
-    { "label": "GitHub", "url": "https://github.com/razy6174/EnCounter" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/razy6174/EnCounter"
+    }
   ]
 }

@@ -9,8 +9,14 @@
       "label": "場",
       "value": "Tornado 2026 大阪会場（企業のメンターがつく約3週間の開発イベント）"
     },
-    { "label": "チーム", "value": "Team G" },
-    { "label": "立場", "value": "PM" }
+    {
+      "label": "チーム",
+      "value": "Team G"
+    },
+    {
+      "label": "立場",
+      "value": "PM"
+    }
   ],
   "overview": "複数の思い出の写真と、思い出についての文章から、人物、風景、物などの要素を取り出し、奥行きのある多層のレイヤーアートに組み立てるWebアプリ。画面で見たり編集したりするだけでなく、実物として飾れる作品を作ることを目指した。",
   "outcomes": ["NTTレゾナントテクノロジー賞"],
@@ -37,7 +43,7 @@
   ],
   "tech": [
     {
-      "label": "backend/ai（本人担当）",
+      "label": "backend/ai",
       "items": [
         "Python",
         "Gemini API（構造化出力）",
@@ -53,9 +59,11 @@
       "items": ["React", "TypeScript", "FastAPI", "Firebase", "Google Cloud"]
     }
   ],
-  "notes": ["受賞はチームとしての成果。"],
   "links": [
-    { "label": "GitHub", "url": "https://github.com/Ruaku1352/omoi" },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Ruaku1352/omoi"
+    },
     {
       "label": "backend/ai のコード",
       "url": "https://github.com/Ruaku1352/omoi/tree/main/backend/ai"

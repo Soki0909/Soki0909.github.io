@@ -25,7 +25,7 @@ export interface EntrySummary {
   sortDate: string;
   domain: Domain;
   summary: string;
-  /** 本人の担当を1行で示す */
+  /** 自分の担当を1行で示す */
   role?: string;
   /** 受賞・選出の短い表記 */
   awards?: string[];
@@ -80,7 +80,7 @@ export interface DetailData {
   overview: string;
   /** 成果・受賞 */
   outcomes?: string[];
-  /** 本人が担当したこと */
+  /** 自分が担当したこと */
   myRole?: string[];
   /** ほかのメンバー・担当者が担ったこと */
   othersRole?: string[];

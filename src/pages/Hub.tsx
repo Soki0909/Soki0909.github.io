@@ -10,7 +10,6 @@ import GalleryCard from '../components/GalleryCard';
 import WaveDivider from '../components/WaveDivider';
 import {
   domains,
-  getAllEntries,
   getDomainCounts,
   getFeaturedEntries,
 } from '../hooks/useEntries';
@@ -40,7 +39,6 @@ const PERSON_JSON_LD = {
 const Hub = () => {
   const featured = getFeaturedEntries();
   const counts = getDomainCounts();
-  const allEntries = getAllEntries();
   const { items: writings, hasWritings } = useWritings();
   const {
     categories,
@@ -128,28 +126,6 @@ const Hub = () => {
               </li>
             ))}
           </ul>
-
-          <dl className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {profile.keyFacts.map((fact) => (
-              <div
-                key={fact.label}
-                className="rounded-lg border border-gray-200 bg-white/90 p-4"
-              >
-                <dt className="text-xs font-medium text-gray-600">
-                  {fact.label}
-                </dt>
-                <dd className="mt-1 text-2xl font-bold text-gray-900">
-                  {fact.value}
-                </dd>
-                {'note' in fact && fact.note && (
-                  <dd className="mt-1 text-xs leading-snug text-gray-600">
-                    {fact.note}
-                  </dd>
-                )}
-              </div>
-            ))}
-          </dl>
-          <p className="mt-2 text-xs text-gray-600">{profile.keyFactsAsOf}</p>
         </div>
       </section>
 
@@ -160,7 +136,7 @@ const Hub = () => {
             id="domains"
             label="Areas"
             title="活動の領域"
-            description={`開発だけでなく、運営、教育、学業、創作にも取り組んできた。${allEntries.length}件の作品・活動を6つの分野に分けている。`}
+            description="開発だけでなく、運営、教育、学業、創作にも取り組んできた。"
           />
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {domains.map((domain) => {
@@ -195,7 +171,6 @@ const Hub = () => {
             id="featured"
             label="Highlights"
             title="主な作品・活動"
-            description="チームの作品では、本人が担当した範囲を「担当」に示した。詳しい分担は各ページにまとめている。"
           />
           <ul className="grid gap-4 md:grid-cols-2">
             {featured.map((item) => (
@@ -212,7 +187,7 @@ const Hub = () => {
             id="awards"
             label="Awards & Presentations"
             title="受賞・発表"
-            description="受賞はいずれもチームとしての成果。本人の担当は、各作品のページで確かめられる。"
+            description="いずれもチームでの受賞。"
           />
           <AwardList />
         </section>
@@ -225,7 +200,6 @@ const Hub = () => {
             id="works"
             label="Works & Activities"
             title="作品・活動の一覧"
-            description="分野で絞り込んだり、技術名などのキーワードで探したりできる。新しい順に、年ごとに並べている。"
           />
           <EntryExplorer />
         </section>
@@ -283,7 +257,7 @@ const Hub = () => {
             id="gallery"
             label="Gallery"
             title="数学・アルゴリズムの動画"
-            description="PythonのライブラリManimで作った動画。分類を開くと再生できる。軌跡の動画は、教職課程の模擬授業で使った。"
+            description="PythonのライブラリManimで作った動画。軌跡の動画は、教職課程の模擬授業で使った。"
           />
           {hasGallery ? (
             <div className="space-y-3">
