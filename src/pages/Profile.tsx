@@ -1,265 +1,250 @@
-import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import profile from '../data/profile.json';
+import profileData from '../data/profile.json';
 import SEO from '../components/SEO';
-import SectionHeading from '../components/SectionHeading';
-
-const Card = ({ children }: { children: ReactNode }) => (
-  <div className="rounded-lg border border-gray-200 bg-white p-4 md:p-5">
-    {children}
-  </div>
-);
 
 /**
- * プロフィールページ
- * 学歴、学業の数値、教職課程、資格、技術、考え方をまとめる
+ * Profile Page - プロフィールページ
+ * 久米蒼輝の詳細なプロフィール・実績・スキルを表示
  */
 const Profile = () => {
-  const { academics, certifications, skills, teachingLicense } = profile;
+  const {
+    personal,
+    education,
+    mission,
+    principles,
+    achievements,
+    selfIntroduction,
+    turningPoints,
+    personalityType,
+  } = profileData;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10">
+    <>
       <SEO
         title="プロフィール"
-        description="久米蒼輝のプロフィール。学歴、学業の成績、教職課程、資格、使ってきた技術、開発の進め方をまとめている。"
-        path="/profile"
+        description="久米蒼輝のプロフィール。AI・機械学習・Web開発・音響信号処理を専門とするエンジニア。"
+        keywords={['久米蒼輝', 'プロフィール', 'エンジニア', 'AI', '機械学習']}
         type="profile"
+        url="https://soki0909.github.io/profile"
       />
 
-      <header className="flex flex-col gap-5 border-b border-gray-200 pb-8 sm:flex-row sm:items-center">
-        <img
-          src="/assets/icons/logo.png"
-          alt=""
-          width={88}
-          height={88}
-          className="h-22 w-22 rounded-full border border-gray-200"
-        />
-        <div>
-          <p className="font-mono text-sm text-gray-600">Profile</p>
-          <h1 className="text-3xl font-bold text-gray-900">
-            {profile.name}
-            <span className="ml-3 align-middle font-mono text-base font-normal text-gray-600">
-              {profile.nameEn}
-            </span>
-          </h1>
-          <p className="mt-2 text-gray-800">{profile.affiliation}</p>
-          <p className="text-sm text-gray-700">{profile.nextStep}</p>
-          <p className="mt-1 text-sm text-gray-600">
-            出身：{profile.birthPlace} / 誕生日：{profile.birthday}
-          </p>
-        </div>
-      </header>
-
-      <div className="mt-10 space-y-16">
-        <section aria-labelledby="about">
-          <SectionHeading id="about" label="About" title="自己紹介" />
-          <div className="space-y-3 leading-relaxed text-gray-800">
-            {profile.intro.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+      <div className="min-h-screen bg-white">
+        {/* Header */}
+        <header className="border-b border-gray-100 py-8 px-4">
+          <div className="max-w-4xl mx-auto">
+            <Link
+              to="/"
+              className="text-blue-600 hover:text-blue-800 transition-colors font-mono text-sm"
+            >
+              ← Back to Hub
+            </Link>
           </div>
-          <blockquote className="mt-6 rounded-lg bg-gray-900 p-5 text-white">
-            <p className="text-xs font-medium text-gray-300">
-              目指していること
-            </p>
-            <p className="mt-2 font-medium leading-relaxed">
-              {profile.statement}
-            </p>
-          </blockquote>
-        </section>
+        </header>
 
-        <section aria-labelledby="education">
-          <SectionHeading
-            id="education"
-            label="Education"
-            title="学歴と進学予定"
-          />
-          <ol className="relative space-y-4 border-l-2 border-gray-200 pl-5">
-            {profile.education.map((item) => (
-              <li key={`${item.period}-${item.text}`} className="relative">
-                <span
-                  className="absolute -left-[1.6rem] top-2 h-3 w-3 rounded-full border-2 border-white bg-gray-400"
-                  aria-hidden="true"
-                />
-                <p className="font-mono text-sm text-gray-600">{item.period}</p>
-                <p className="text-gray-900">{item.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section aria-labelledby="academics">
-          <SectionHeading
-            id="academics"
-            label="Academics"
-            title="学業"
-            description={academics.asOf}
-          />
-          <dl className="grid gap-3 sm:grid-cols-2">
-            {academics.items.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-lg border border-gray-200 bg-white p-4"
-              >
-                <dt className="text-sm text-gray-600">{item.label}</dt>
-                <dd className="mt-1 text-xl font-bold text-gray-900">
-                  {item.value}
-                </dd>
-                {'note' in item && item.note && (
-                  <dd className="mt-1 text-sm text-gray-700">{item.note}</dd>
-                )}
+        {/* Main Content */}
+        <main className="max-w-4xl mx-auto px-4 py-12">
+          {/* Personal Info */}
+          <section className="mb-12">
+            <div className="flex items-center gap-4 mb-6">
+              <img
+                src="/assets/icons/logo.png"
+                alt="久米蒼輝"
+                className="w-24 h-24 rounded-full"
+              />
+              <div>
+                <h1 className="text-3xl font-bold text-gray-900">
+                  {personal.name}
+                </h1>
+                <p className="text-lg text-gray-500 font-mono">
+                  {personal.nameEn}
+                </p>
+                <p className="text-sm text-gray-400">
+                  {personal.birthPlace} / {personal.birthday}
+                </p>
               </div>
-            ))}
-          </dl>
-          <p className="mt-3 text-sm">
-            <Link
-              to="/docs/math-study"
-              className="text-blue-700 underline underline-offset-4 hover:text-blue-900"
-            >
-              数学の履修と学びについて詳しく見る
-            </Link>
-          </p>
-        </section>
+            </div>
+          </section>
 
-        <section aria-labelledby="license">
-          <SectionHeading
-            id="license"
-            label="Teaching License"
-            title="教員免許（取得予定）"
-            description="教職課程を履修中で、次の4種類の免許を取得する予定。現時点では取得していない。"
-          />
-          <Card>
-            <ul className="list-disc space-y-1 pl-5 text-gray-800 marker:text-gray-400">
-              {teachingLicense.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Card>
-          <p className="mt-3 text-sm">
-            <Link
-              to="/docs/teacher-education"
-              className="text-blue-700 underline underline-offset-4 hover:text-blue-900"
-            >
-              教職課程と教育実習について詳しく見る
-            </Link>
-          </p>
-        </section>
+          {/* Self Introduction */}
+          {selfIntroduction && (
+            <section className="mb-12">
+              <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <span className="font-mono text-gray-400">{'// '}</span>
+                {selfIntroduction.title}
+              </h2>
+              <div className="bg-blue-50 rounded-lg p-6 border-l-4 border-blue-500">
+                <p className="text-gray-700 leading-relaxed">
+                  {selfIntroduction.content}
+                </p>
+              </div>
+            </section>
+          )}
 
-        <section aria-labelledby="certifications">
-          <SectionHeading
-            id="certifications"
-            label="Certifications"
-            title="資格・検定"
-            description={certifications.note}
-          />
-          <Card>
-            <ul className="divide-y divide-gray-100">
-              {certifications.items.map((item) => (
-                <li
-                  key={item.name}
-                  className="flex flex-wrap items-baseline justify-between gap-x-4 py-2"
+          {/* Personality Type */}
+          {personalityType && (
+            <section className="mb-12">
+              <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <span className="font-mono text-gray-400">{'// '}</span>
+                性格タイプ
+              </h2>
+              <div className="bg-gray-50 rounded-lg p-6">
+                <p className="text-lg font-medium text-gray-900 mb-2">
+                  {personalityType.result}
+                </p>
+                <p className="text-sm text-gray-600">
+                  {personalityType.description}
+                </p>
+              </div>
+            </section>
+          )}
+
+          {/* Education */}
+          <section className="mb-12">
+            <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+              <span className="font-mono text-gray-400">{'// '}</span>
+              学歴
+            </h2>
+            <div className="bg-gray-50 rounded-lg p-6">
+              <h3 className="font-semibold text-gray-900 mb-2">
+                {education.university}
+              </h3>
+              <p className="text-sm text-gray-600 mb-4">
+                {education.details.currentStatus}
+              </p>
+              <div className="space-y-2">
+                {education.details.academicFocus.map((focus, index) => (
+                  <div key={index} className="flex items-start gap-2">
+                    <span className="text-blue-500">•</span>
+                    <span className="text-sm text-gray-700">{focus}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Mission */}
+          <section className="mb-12">
+            <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+              <span className="font-mono text-gray-400">{'// '}</span>
+              {mission.title}
+            </h2>
+            <div className="border-l-4 border-blue-500 pl-4">
+              <p className="text-lg text-gray-700 mb-2">{mission.content}</p>
+              <p className="text-sm text-gray-500">{mission.description}</p>
+            </div>
+          </section>
+
+          {/* Strengths */}
+          <section className="mb-12">
+            <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+              <span className="font-mono text-gray-400">{'// '}</span>
+              {principles.strengths.title}
+            </h2>
+            <div className="grid md:grid-cols-3 gap-4">
+              {principles.strengths.items.map((item, index) => (
+                <div
+                  key={index}
+                  className="bg-gray-50 rounded-lg p-4 hover:shadow-md transition-shadow"
                 >
-                  <span className="text-gray-900">{item.name}</span>
-                  <span className="text-sm text-gray-600">{item.when}</span>
-                </li>
-              ))}
-            </ul>
-          </Card>
-          <p className="mt-3 text-sm text-gray-700">{certifications.extra}</p>
-        </section>
-
-        <section aria-labelledby="skills">
-          <SectionHeading
-            id="skills"
-            label="Skills"
-            title="使ってきた技術"
-            description={skills.note}
-          />
-          <dl className="space-y-4">
-            {skills.groups.map((group) => (
-              <div
-                key={group.label}
-                className="grid gap-2 sm:grid-cols-[10rem_1fr]"
-              >
-                <dt className="text-sm font-medium text-gray-700">
-                  {group.label}
-                </dt>
-                <dd className="flex flex-wrap gap-1.5">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-full bg-gray-100 px-2.5 py-0.5 text-sm text-gray-800"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section aria-labelledby="approach">
-          <SectionHeading id="approach" label="Approach" title="開発の進め方" />
-          <ol className="grid gap-3 sm:grid-cols-2">
-            {profile.approach.map((item, index) => (
-              <li key={item.title}>
-                <Card>
-                  <p className="font-semibold text-gray-900">
-                    <span className="mr-2 font-mono text-gray-500">
-                      {index + 1}.
-                    </span>
+                  <div className="text-2xl mb-2">{item.icon}</div>
+                  <h3 className="font-semibold text-gray-900 mb-1">
                     {item.title}
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-gray-700">
-                    {item.body}
-                  </p>
-                </Card>
-              </li>
-            ))}
-          </ol>
-        </section>
+                  </h3>
+                  <p className="text-sm text-gray-600">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
 
-        <section aria-labelledby="values">
-          <SectionHeading
-            id="values"
-            label="Values"
-            title="大事にしていること"
-          />
-          <div className="space-y-3">
-            {profile.values.map((item) => (
-              <Card key={item.title}>
-                <p className="font-semibold text-gray-900">{item.title}</p>
-                <p className="mt-1 leading-relaxed text-gray-700">
-                  {item.body}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </section>
+          {/* Achievements */}
+          <section className="mb-12">
+            <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+              <span className="font-mono text-gray-400">{'// '}</span>
+              実績・受賞歴
+            </h2>
+            <div className="space-y-4">
+              {achievements.map((achievement, index) => (
+                <div
+                  key={index}
+                  className="bg-gray-50 rounded-lg p-4 hover:shadow-md transition-shadow"
+                >
+                  <div className="flex items-start gap-3">
+                    <span className="text-2xl">{achievement.icon}</span>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">
+                        {achievement.title}
+                      </h3>
+                      <p className="text-sm text-blue-600 mb-1">
+                        {achievement.subtitle}
+                      </p>
+                      <p className="text-sm text-gray-600">
+                        {achievement.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
 
-        <section aria-labelledby="turning-points">
-          <SectionHeading
-            id="turning-points"
-            label="Turning Points"
-            title="きっかけになった経験"
-          />
-          <div className="space-y-3">
-            {profile.turningPoints.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-lg border-l-4 border-amber-400 bg-amber-50/50 p-4"
-              >
-                <p className="font-semibold text-gray-900">{item.title}</p>
-                <p className="mt-1 leading-relaxed text-gray-700">
-                  {item.body}
-                </p>
+          {/* Action Principle */}
+          <section className="mb-12">
+            <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+              <span className="font-mono text-gray-400">{'// '}</span>
+              {principles.actionPrinciple.title}
+            </h2>
+            <div className="bg-gray-900 text-white rounded-lg p-6">
+              <blockquote className="text-lg font-medium mb-4">
+                「{principles.actionPrinciple.quote}」
+              </blockquote>
+              <p className="text-gray-300 text-sm">
+                {principles.actionPrinciple.description}
+              </p>
+            </div>
+          </section>
+
+          {/* Turning Points */}
+          {turningPoints && turningPoints.length > 0 && (
+            <section className="mb-12">
+              <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <span className="font-mono text-gray-400">{'// '}</span>
+                ターニングポイント
+              </h2>
+              <div className="space-y-4">
+                {turningPoints.map((point, index) => (
+                  <div
+                    key={index}
+                    className="bg-gradient-to-r from-gray-50 to-white rounded-lg p-6 border-l-4 border-amber-400"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span className="text-2xl">{point.icon}</span>
+                      <div>
+                        <h3 className="font-semibold text-gray-900 mb-2">
+                          {point.title}
+                        </h3>
+                        <p className="text-sm text-gray-600 leading-relaxed">
+                          {point.description}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
+            </section>
+          )}
+
+          {/* Back to Hub */}
+          <div className="text-center">
+            <Link
+              to="/"
+              className="inline-block px-6 py-3 bg-gray-900 text-white rounded-lg hover:bg-gray-700 transition-colors"
+            >
+              ← ホームに戻る
+            </Link>
           </div>
-        </section>
+        </main>
       </div>
-    </div>
+    </>
   );
 };
 

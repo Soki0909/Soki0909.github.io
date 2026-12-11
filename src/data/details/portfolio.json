@@ -1,35 +1,22 @@
 {
   "id": "portfolio",
-  "facts": [
-    { "label": "時期", "value": "2025年9月〜（2026年11月に全面更新）" },
-    { "label": "形態", "value": "個人開発" },
-    { "label": "公開", "value": "GitHub Pages（GitHub Actionsで自動デプロイ）" }
-  ],
-  "overview": "活動と作品をまとめたこのサイト。2026年11月に、活動の記録を見直して情報の構成から作り直した。開発、運営、教育、学業、創作を分野ごとに絞り込めるようにし、チームの作品では私の担当とほかのメンバーの担当を分けて示した。",
-  "sections": [
-    {
-      "heading": "作りの方針",
-      "items": [
-        "一覧のデータ（entries.json）と、詳細ページのデータ（details/*.json）を分けた。詳細はページを開いたときにだけ読み込む",
-        "スマートフォンでも読みやすい1列の構成を基本にした",
-        "キーボードで操作でき、動きを減らす設定にも対応するようにした"
-      ]
+  "category": "project",
+  "title": "ポートフォリオサイト",
+  "date": "2025-09",
+  "summary": "React + TypeScript + Tailwind CSSで構築したレスポンシブなポートフォリオサイト。Clean Architecture採用。",
+  "tags": ["React", "TypeScript", "Tailwind CSS", "Vite"],
+  "content": {
+    "overview": "このサイト自身の開発プロジェクト。",
+    "developmentType": "individual",
+    "features": [
+      "Notionライクなタイムラインデザイン",
+      "レスポンシブ対応",
+      "GitHub Pagesでのホスティング"
+    ],
+    "architecture": {
+      "frontend": ["React 19", "TypeScript 5.8", "Tailwind CSS 4"],
+      "build": ["Vite 7"],
+      "pattern": ["Clean Architecture", "Hooks Pattern"]
     }
-  ],
-  "tech": [
-    {
-      "label": "フロントエンド",
-      "items": ["React", "TypeScript", "React Router", "Tailwind CSS"]
-    },
-    {
-      "label": "ビルドと公開",
-      "items": ["Vite", "GitHub Actions", "GitHub Pages"]
-    }
-  ],
-  "links": [
-    {
-      "label": "GitHub",
-      "url": "https://github.com/Soki0909/Soki0909.github.io"
-    }
-  ]
+  }
 }

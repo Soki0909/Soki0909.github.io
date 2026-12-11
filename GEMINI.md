@@ -16,8 +16,7 @@
 
 **達成**: 複雑すぎるページを簡略化し、Notionライクな「単一のドキュメントハブ」に統合
 
-- **新構造**: Hub Page (`/`) + Profile (`/profile`) + Document Page (`/docs/:id`)
-- **2026年11月の全面更新**: 作品・活動を `entries.json`（一覧）と `details/*.json`（詳細）に再構成。詳細は `ARCHITECTURE.md`
+- **新構造**: Hub Page (`/`) + Document Page (`/docs/:id`) の2テンプレート
 - **デザイン**: 数学記号背景、タイムライン軸線、波形区切り線
 - **詳細要件**: `docs/Web_Design_Requirements_Specification.md` を参照
 
@@ -47,18 +46,18 @@ npm run preview
 
 ```
 src/
-├── pages/           # Hub, Profile, Document, NotFound
-├── components/      # EntryCard, EntryExplorer, AwardList, SEO, SiteHeader 等
-├── hooks/           # useEntries, useDetail, useWritings, useGallery
+├── pages/           # Hub.tsx, Document.tsx（メインページ）
+│   └── archive/     # 旧ページ（/_old ルートでアクセス可能）
+├── components/      # TimelineView, WaveCard, SignalNode, WaveDivider 等
+├── hooks/           # useTimeline, useWritings, useDetail 等
+├── contexts/        # コンテキスト（状態管理層）
 ├── data/
-│   ├── entries.json     # 作品・活動の一覧（分野の定義を含む）
-│   ├── awards.json      # 受賞・発表・選出
-│   ├── profile.json     # プロフィール・学業・資格・技術
+│   ├── timeline.json    # タイムラインインデックス
 │   ├── writings.json    # 執筆記事一覧
-│   ├── gallery.json     # Manim動画
-│   └── details/         # 各項目の詳細データ（担当の分担・画像・リンク）
+│   ├── profile.json     # プロフィール情報
+│   └── details/         # 各項目の詳細データ（画像・動画・リンク対応）
 ├── types/           # 型定義層（dataModels.ts）
-└── utils/           # analytics, domainStyle, site
+└── utils/           # ユーティリティ・ヘルパー
 
 public/
 └── assets/
@@ -152,31 +151,43 @@ pages → components → hooks → utils → data/types
 
 ## 7. 参照ドキュメント
 
-| ファイル                                        | 目的                       |
-| ----------------------------------------------- | -------------------------- |
-| `README.md`                                     | プロジェクト概要           |
-| `ARCHITECTURE.md`                               | 詳細アーキテクチャ設計書   |
-| `docs/Web_Design_Requirements_Specification.md` | リニューアル要件定義       |
-| `src/types/dataModels.ts`                       | 一覧・詳細データのキー定義 |
+| ファイル                                        | 目的                         |
+| ----------------------------------------------- | ---------------------------- |
+| `README.md`                                     | プロジェクト概要             |
+| `ARCHITECTURE.md`                               | 詳細アーキテクチャ設計書     |
+| `docs/Web_Design_Requirements_Specification.md` | リニューアル要件定義         |
+| `src/data/details/_template.json`               | 詳細ページ用JSONの全キー定義 |
 
 ---
 
-## 8. データ管理規則（作品・活動の追加）
+## 8. データ管理規則（タイムライン・詳細ページ追加）
+
+タイムラインに新しい項目を追加する際は以下の規則に従う。
 
 ### 事前調査（必須）
 
-- 外部リポジトリの `README.md`、主催者の公式発表を読み、正式名称・結果・日付を確認する
-- イベント名は年度と回まで書く（例: `技育博2025 Vol.6`、`技育博2026 Vol.2`）
-- チームの受賞と本人の担当を混同しない。本人が直接担当した範囲だけを `myRole` に書く
-- 開催前のイベントや未確定の結果を実績として書かない。設定値・概数・時点のある数値は `notes` に条件を書く
-- 卒業研究など、掲載しないと決めた情報は追加しない（`ARCHITECTURE.md` の「掲載しない情報」）
+- 外部リポジトリの `README.md` を必ず読み込み、正確な情報を把握する
+- イベント・プログラムの**正式名称を確認**してから記述（省略・年号ミス注意）
+  - ❌ `技育博2026` → ✅ `技育博2025 Vol.6`
+
+### JSONキーの使用ルール
+
+- **テンプレート参照必須**: `src/data/details/_template.json` に定義されているキーのみ使用
+- **不要なキーは省略**: すべてのキーを埋める必要はない
+- **`technologies` のカテゴリキーは自由**: プロジェクト特性に合わせて命名する
+  - Webアプリ: `frontend`, `backend`, `infrastructure`
+  - Androidアプリ: `android`, `firmware`, `communication`
 
 ### 作業順序
 
-1. `src/data/entries.json` に1件追加する（キーは `src/types/dataModels.ts` の `EntrySummary`）
-2. 詳細ページを作るなら `hasDetail: true` にし、`src/data/details/{id}.json` を作る（キーは `DetailData`）
-3. 受賞・発表があれば `src/data/awards.json` に追加する
-4. `npm run format` → `npm run lint` → `npm run build`
+1. 外部リポジトリ・イベントページの調査
+2. `details/{id}.json` の作成（`_template.json` を参考に）
+3. `timeline.json` へのエントリ追加（date 降順で適切な位置に）
+4. ビルドで型チェック: `npm run build`
+
+### `/add-activity` ワークフロー
+
+詳細は `.agent/workflows/add-activity.md` を参照。
 
 ---
 
