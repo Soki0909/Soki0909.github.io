@@ -1,49 +1,35 @@
 {
   "id": "robocup-home",
-  "facts": [
-    {
-      "label": "期間",
-      "value": "2023年4月〜2025年10月"
+  "category": "activity",
+  "title": "夢考房RoboCup@Homeプロジェクト",
+  "date": "2023-04",
+  "summary": "68名規模の大規模プロジェクトでサブリーダー・安全活動リーダーを担当。RCJ2025 Open Challenge上位リーグ3位。",
+  "tags": [
+    "ロボット工学",
+    "AI・機械学習",
+    "Flutter",
+    "Firebase",
+    "リーダーシップ"
+  ],
+  "content": {
+    "overview": "家庭用サービスロボットの研究開発プロジェクト。",
+    "developmentType": "team",
+    "teamSize": "68名（大規模プロジェクト）",
+    "period": "2023年4月 - 2025年10月",
+    "myRole": "サブリーダー・安全活動リーダーとして、技術班の進捗管理、安全活動計画の立案・実行、新入生の教育・育成を担当しました。RoboCup Japan Open 2025 Open Challenge上位リーグ3位を達成。",
+    "highlights": [
+      "RoboCup Japan Open 2025 Open Challenge 上位リーグ3位",
+      "ロボット大会4年連続出場"
+    ],
+    "technologies": {
+      "robot": ["ROS 2", "Python", "C++"],
+      "ai": ["YOLOv8", "Whisper", "OpenAI API"],
+      "app": ["Flutter", "Firebase"]
     },
-    {
-      "label": "団体",
-      "value": "金沢工業大学 夢考房 RoboCup@Homeプロジェクト"
-    },
-    {
-      "label": "規模",
-      "value": "約70名（年度によって異なる）"
-    },
-    {
-      "label": "大会でのチーム名",
-      "value": "KIT Happy Robot"
-    }
-  ],
-  "overview": "人の生活を支える自律移動型のロボットを研究・開発する学生プロジェクト。大学1年次の前期から参加した。講習会で基礎を学ぶところから始め、学年が上がるにつれて、技術だけでなく人を教えることや組織の運営に関わるようになった。",
-  "outcomes": [
-    "RoboCup Japan Open 2025 @HomeリーグOPL：総合3位（6チーム中）",
-    "同大会のOpen Challenge：2位（6チーム中）"
-  ],
-  "myRole": [
-    "1年次：講習会で基礎を学び、講習会以外でも機械学習の本などで学んだ",
-    "2年次：新入生の教育と、プロジェクトの会計を担当した",
-    "3年次：プロジェクトのサブリーダーと安全活動リーダーを務め、安全活動の決まりづくり、周知、運用に関わった",
-    "RoboCup Japan Open 2025のOpen Challengeでは、「家にいるロボットにスマートフォンから情報を送り、帰宅したときに出迎えてもらう」という場面を考え、スマートフォンアプリの側を開発した"
-  ],
-  "othersRole": [
-    "ロボット本体の開発は、プロジェクトのほかのメンバーが担当した"
-  ],
-  "notes": [
-    "OPL総合の3位と、Open Challengeの2位は、別々に集計された順位。",
-    "所属プロジェクトのチームは2024年の世界大会で2位となった。私はこの世界大会には現地で参加していない。"
-  ],
-  "links": [
-    {
-      "label": "大会結果（RoboCup Japan Open 2025 @Home）",
-      "url": "https://sites.google.com/site/robocuphomejapan/japanopen2025/results"
-    },
-    {
-      "label": "夢考房の大会結果報告",
-      "url": "https://www.kanazawa-it.ac.jp/yumekobo/project/news_11robocuphome.html"
-    }
-  ]
+    "responsibilities": [
+      "技術班の進捗管理",
+      "安全活動計画の立案・実行",
+      "新入生の教育・育成"
+    ]
+  }
 }

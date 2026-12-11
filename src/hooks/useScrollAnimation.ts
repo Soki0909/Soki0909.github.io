@@ -58,13 +58,7 @@ export const useScrollAnimation = (
   } = options;
 
   const ref = useRef<HTMLElement>(null);
-  // 動きを減らす設定のときは、最初から表示しておく
-  const [isVisible, setIsVisible] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  const [isVisible, setIsVisible] = useState(false);
   const [hasAnimated, setHasAnimated] = useState(false);
 
   useEffect(() => {

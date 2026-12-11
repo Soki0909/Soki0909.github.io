@@ -64,7 +64,7 @@ const MigrationNotice = () => {
             新しいポートフォリオへ移行しました
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-gray-700">
-            2026年12月に、ポートフォリオを新しいサイト（9me.dev）へ移行しました。最新の作品と活動は新しいサイトに載せています。このサイトは以前のポートフォリオとして残しています。
+            2026年12月に、ポートフォリオを新しいサイト（9me.dev）へ移行しました。最新の作品と活動は新しいサイトに載せています。このサイトは、2026年3月時点の内容のまま、以前のポートフォリオとして残しています。
           </p>
           <div className="mt-6 flex flex-col gap-2 sm:flex-row-reverse">
             <a
