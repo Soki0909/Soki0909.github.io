@@ -4,6 +4,7 @@ import { initGA, useGoogleAnalytics } from './utils/analytics';
 import ScrollManager from './components/ScrollManager';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
+import MigrationNotice from './components/MigrationNotice';
 
 const Hub = lazy(() => import('./pages/Hub'));
 const Profile = lazy(() => import('./pages/Profile'));
@@ -37,6 +38,7 @@ const AppRoutes = () => {
   return (
     <>
       <ScrollManager />
+      <MigrationNotice />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         <Suspense fallback={<Loading />}>
